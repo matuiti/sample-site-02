@@ -12,9 +12,6 @@
 
 .mobile-menu {
   display: none;
-  @include mq(sm) {
-    display: block;
-  }
   position: fixed;
   top: 0;
   right: 0;
@@ -25,6 +22,10 @@
   background-color: rgba(251, 250, 248, 0.8);
   transform: translateX(763px);
   transition: all 0.5s;
+  // 宣言のあとに置く(入れ子のルールのあとに宣言を書くと mixed-decls の警告が出るため)
+  @include mq(sm) {
+    display: block;
+  }
 
   &__btn {
     position: absolute;

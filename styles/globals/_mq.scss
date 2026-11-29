@@ -1,10 +1,12 @@
+@use "sass:map";
+
 $breakpoints: (
   "sm": "screen and (max-width: 767px)",
   "md": "screen and (max-width: 959px)",
 ) !default;
 
 @mixin mq($breakpoint: md) {
-  @media #{map-get($breakpoints, $breakpoint)} {
+  @media #{map.get($breakpoints, $breakpoint)} {
     @content;
   }
 }
