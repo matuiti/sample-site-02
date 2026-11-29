@@ -1,5 +1,5 @@
 class Main {
-    #observers = []
+    #observers = [];
     constructor() {
         this.header = document.querySelector('.header');
         this.topButton = document.querySelector('.top-button');
@@ -15,7 +15,7 @@ class Main {
             new ScrollObserver('.appear', this.#inviewAnimation),
             new ScrollObserver('.appear-slow', this.#inviewAnimation),
             new ScrollObserver('.textAnimation', this.#textAnimation),
-            new ScrollObserver('.hero', this.#appearPageTopBtn.bind(this), {once:false})
+            new ScrollObserver('.hero', this.#appearPageTopBtn.bind(this), { once: false })
         );
     }
 

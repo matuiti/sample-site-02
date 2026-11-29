@@ -5,8 +5,7 @@ $pattern: (
   //下へ
   "left": translateX(8rem),
   //左へ
-  "right": translateX(-8rem),
-  //右へ
+  "right": translateX(-8rem), //右へ
 );
 
 //.appearに方向（クラス名up~right）を指定すると.itemの方向を一括指定

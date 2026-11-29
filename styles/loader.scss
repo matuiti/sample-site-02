@@ -96,9 +96,15 @@ body.pace-running {
   font-weight: bold;
   font-family: "Lato", sans-serif;
 
-  -webkit-box-shadow: 120px 0 #fff, 200px 0 #fff;
-  -ms-box-shadow: 120px 0 #fff, 200px 0 #fff;
-  box-shadow: 120px 0 #fff, 200px 0 #fff;
+  -webkit-box-shadow:
+    120px 0 #fff,
+    200px 0 #fff;
+  -ms-box-shadow:
+    120px 0 #fff,
+    200px 0 #fff;
+  box-shadow:
+    120px 0 #fff,
+    200px 0 #fff;
 }
 
 .pace .pace-progress:after {

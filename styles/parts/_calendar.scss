@@ -44,21 +44,21 @@
     // border-radius: 50%;
   }
   & #calendar-body {
-      & .grayed-out {
-        color: #d3d3d3;
-      }
-      & .saturday {
-        color: $saturday; /* 土曜日の列の色 */
-      }
-      & .sunday {
-        color: $sunday; /* 日曜日の列の色 */
-      }
-      & .grayed-out {
-        color: #d3d3d3; /* グレーアウトされた日付 */
-      }
-      & .active {
-        font-weight: bold; /* 今日の日付を強調表示 */
-        background-color: yellow; /* 今日の日付の背景色を設定（任意） */
-      }
+    & .grayed-out {
+      color: #d3d3d3;
+    }
+    & .saturday {
+      color: $saturday; /* 土曜日の列の色 */
+    }
+    & .sunday {
+      color: $sunday; /* 日曜日の列の色 */
+    }
+    & .grayed-out {
+      color: #d3d3d3; /* グレーアウトされた日付 */
+    }
+    & .active {
+      font-weight: bold; /* 今日の日付を強調表示 */
+      background-color: yellow; /* 今日の日付の背景色を設定（任意） */
+    }
   }
 }

@@ -45,11 +45,7 @@
       }
     }
     &.inview :is(img, source) {
-      @include animation(
-        $name: show,
-        $duration: 32s,
-        $iteration-count: infinite
-      );
+      @include animation($name: show, $duration: 32s, $iteration-count: infinite);
     }
 
     & picture {

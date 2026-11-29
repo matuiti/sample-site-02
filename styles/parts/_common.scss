@@ -22,7 +22,9 @@ ul {
 li {
   list-style: none;
 }
-a,button,.btn {
+a,
+button,
+.btn {
   outline: none;
   -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
   &:focus {
@@ -85,7 +87,7 @@ h3 {
   text-align: center;
   @include mq(sm) {
     padding-top: 5rem;
-    top:0;
+    top: 0;
   }
 }
 .section-title {
@@ -125,9 +127,9 @@ h3 {
   letter-spacing: 0.3em;
   text-align: center;
   // margin-top: calc(8rem - 0.5em);
-    @include mq(sm) {
-      font-size: 1.4rem;
-      line-height: 1.75;
+  @include mq(sm) {
+    font-size: 1.4rem;
+    line-height: 1.75;
     letter-spacing: 0.2em;
   }
 }
@@ -151,4 +153,3 @@ h3 {
   transform: translateY(-1em);
   display: inline-block;
 }
-
