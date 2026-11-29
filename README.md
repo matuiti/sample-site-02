@@ -84,6 +84,17 @@
 - 整形: `npx prettier@3.10.1 --write .`
 - 確認だけ: `npx prettier@3.10.1 --check .`
 
+### Web フォントのサブセット
+
+- 和文(`fonts/NotoSansJP-*.woff2`、`fonts/NotoSerifJP-*.woff2`)は、サイトで使う文字だけに絞ったサブセットです。本文・JS の文字列・CSS の `content` を変えたら作り直してください
+- 和文に入れる文字は「使っている文字 + ひらがな・カタカナ全部 + 全角の記号 + ASCII」です
+- Lato(`fonts/Lato-*.woff2`)はサブセット化せず、元の ttf を WOFF2 に圧縮しただけです。OFL の予約フォント名 "Lato" があり、OFL-FAQ 2.2 では WOFF/WOFF2 への圧縮だけなら改変にあたらないためです
+- ライセンス(OFL)の扱い: Noto Sans JP と Noto Serif JP は使っている文字だけに絞ったサブセット(OFL でいう改変版)です。フォントの名前は元のままで、予約フォント名 "Source" は名前に含まれません。著作権と商標の表示は残しています。Lato は元のフォントを WOFF2 に圧縮しただけのものです
+- 必要なもの: Python 3 と `pip install fonttools==4.56.0 brotli==1.1.0`
+- 作り直す: `python tools/fonts.py build`
+- 確かめる: `python tools/fonts.py check`(和文に足りない文字がないか、Lato が元の ttf と同じか。使っている文字の一覧は `python tools/fonts.py chars`)
+- 元の ttf は git の管理から外しています。`fonts-src/` に置けばそれを使い、なければスクリプトが git の履歴から取り出します
+
 ### 評価ポイントの目安
 
 - マークアップ: セマンティクス/アクセシビリティ属性/読み上げ考慮
