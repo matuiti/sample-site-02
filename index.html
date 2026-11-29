@@ -234,16 +234,18 @@
     <link
       rel="preload"
       as="image"
-      href="images/hero-01-sp.jpg"
-      imagesrcset="images/hero-01-sp.jpg, images/hero-01-sp@2x.jpg 2x"
+      href="images/hero-01-sp-767.avif"
+      imagesrcset="images/hero-01-sp-767.avif, images/hero-01-sp-1534.avif 2x"
+      type="image/avif"
       media="(max-width: 767px)"
       fetchpriority="high"
     />
     <link
       rel="preload"
       as="image"
-      href="images/hero-01@2x.jpg"
-      imagesrcset="images/hero-01@2x.jpg 2x"
+      href="images/hero-01-2732.avif"
+      imagesrcset="images/hero-01-2732.avif 2x"
+      type="image/avif"
       media="(min-width: 768px)"
       fetchpriority="high"
     />
@@ -456,25 +458,61 @@
             <div class="hero__slider">
               <picture>
                 <source
+                  type="image/avif"
+                  srcset="images/hero-01-sp-767.avif, images/hero-01-sp-1534.avif 2x"
+                  media="(max-width: 767px)"
+                />
+                <source
+                  type="image/webp"
+                  srcset="images/hero-01-sp-767.webp, images/hero-01-sp-1534.webp 2x"
+                  media="(max-width: 767px)"
+                />
+                <source
                   srcset="images/hero-01-sp.jpg, images/hero-01-sp@2x.jpg 2x"
                   media="(max-width: 767px)"
                 />
+                <source type="image/avif" srcset="images/hero-01-2732.avif 2x" />
+                <source type="image/webp" srcset="images/hero-01-2732.webp 2x" />
                 <source srcset="images/hero-01@2x.jpg 2x" />
                 <img src="images/hero-01.jpg" alt="" />
               </picture>
               <picture>
                 <source
+                  type="image/avif"
+                  srcset="images/hero-01-sp-767.avif, images/hero-01-sp-1534.avif 2x"
+                  media="(max-width: 767px)"
+                />
+                <source
+                  type="image/webp"
+                  srcset="images/hero-01-sp-767.webp, images/hero-01-sp-1534.webp 2x"
+                  media="(max-width: 767px)"
+                />
+                <source
                   srcset="images/hero-01-sp.jpg, images/hero-01-sp@2x.jpg 2x"
                   media="(max-width: 767px)"
                 />
+                <source type="image/avif" srcset="images/hero-01-2732.avif 2x" />
+                <source type="image/webp" srcset="images/hero-01-2732.webp 2x" />
                 <source srcset="images/hero-01@2x.jpg 2x" />
                 <img src="images/hero-01.jpg" alt="ごまをのせた丸パン" fetchpriority="high" />
               </picture>
               <picture>
                 <source
+                  type="image/avif"
+                  srcset="images/hero-02-sp-767.avif, images/hero-02-sp-1534.avif 2x"
+                  media="(max-width: 767px)"
+                />
+                <source
+                  type="image/webp"
+                  srcset="images/hero-02-sp-767.webp, images/hero-02-sp-1534.webp 2x"
+                  media="(max-width: 767px)"
+                />
+                <source
                   srcset="images/hero-02-sp.jpg, images/hero-02-sp@2x.jpg 2x"
                   media="(max-width: 767px)"
                 />
+                <source type="image/avif" srcset="images/hero-02-2732.avif 2x" />
+                <source type="image/webp" srcset="images/hero-02-2732.webp 2x" />
                 <source srcset="images/hero-02@2x.jpg 2x" />
                 <img
                   loading="lazy"
@@ -484,17 +522,41 @@
               </picture>
               <picture>
                 <source
+                  type="image/avif"
+                  srcset="images/hero-03-sp-767.avif, images/hero-03-sp-1534.avif 2x"
+                  media="(max-width: 767px)"
+                />
+                <source
+                  type="image/webp"
+                  srcset="images/hero-03-sp-767.webp, images/hero-03-sp-1534.webp 2x"
+                  media="(max-width: 767px)"
+                />
+                <source
                   srcset="images/hero-03-sp.jpg, images/hero-03-sp@2x.jpg 2x"
                   media="(max-width: 767px)"
                 />
+                <source type="image/avif" srcset="images/hero-03-2732.avif 2x" />
+                <source type="image/webp" srcset="images/hero-03-2732.webp 2x" />
                 <source srcset="images/hero-03@2x.jpg 2x" />
                 <img loading="lazy" src="images/hero-03.jpg" alt="焼きたてのクロワッサン" />
               </picture>
               <picture>
                 <source
+                  type="image/avif"
+                  srcset="images/hero-04-sp-767.avif, images/hero-04-sp-1534.avif 2x"
+                  media="(max-width: 767px)"
+                />
+                <source
+                  type="image/webp"
+                  srcset="images/hero-04-sp-767.webp, images/hero-04-sp-1534.webp 2x"
+                  media="(max-width: 767px)"
+                />
+                <source
                   srcset="images/hero-04-sp.jpg, images/hero-04-sp@2x.jpg 2x"
                   media="(max-width: 767px)"
                 />
+                <source type="image/avif" srcset="images/hero-04-2732.avif 2x" />
+                <source type="image/webp" srcset="images/hero-04-2732.webp 2x" />
                 <source srcset="images/hero-04@2x.jpg 2x" />
                 <img loading="lazy" src="images/hero-04.jpg" alt="ショーケースに並ぶパン" />
               </picture>
@@ -587,7 +649,11 @@
         </section>
         <section id="news" class="news appear-slow up">
           <div class="section-title-box appear up item">
-            <img loading="lazy" class="section-title-icon item" src="images/bread-01.png" alt="" />
+            <picture class="item">
+              <source type="image/avif" srcset="images/bread-01.avif" />
+              <source type="image/webp" srcset="images/bread-01.webp" />
+              <img loading="lazy" class="section-title-icon" src="images/bread-01.png" alt="" />
+            </picture>
             <p class="section-title-sub item">最新のお知らせ</p>
             <h2 class="section-title item textAnimation">News</h2>
           </div>
@@ -637,7 +703,11 @@
 
         <section id="menu" class="menu appear-slow up">
           <div class="section-title-box item appear up">
-            <img loading="lazy" class="section-title-icon item" src="images/bread-02.png" alt="" />
+            <picture class="item">
+              <source type="image/avif" srcset="images/bread-02.avif" />
+              <source type="image/webp" srcset="images/bread-02.webp" />
+              <img loading="lazy" class="section-title-icon" src="images/bread-02.png" alt="" />
+            </picture>
             <p class="section-title-sub item">メニュー</p>
             <h2 class="section-title textAnimation item">Menu</h2>
           </div>
@@ -649,24 +719,120 @@
           </div>
           <div class="menu__loop-box item">
             <ul>
-              <li><img loading="lazy" src="images/bread-01.png" alt="クロワッサン" /></li>
-              <li><img loading="lazy" src="images/bread-02.png" alt="黒ごまのベーグル" /></li>
-              <li><img loading="lazy" src="images/bread-03.png" alt="ごまをのせた丸パン" /></li>
-              <li><img loading="lazy" src="images/bread-04.png" alt="カンパーニュ" /></li>
-              <li><img loading="lazy" src="images/bread-05.png" alt="ベーグル" /></li>
-              <li><img loading="lazy" src="images/bread-01.png" alt="" /></li>
-              <li><img loading="lazy" src="images/bread-02.png" alt="" /></li>
-              <li><img loading="lazy" src="images/bread-03.png" alt="" /></li>
+              <li>
+                <picture>
+                  <source type="image/avif" srcset="images/bread-01.avif" />
+                  <source type="image/webp" srcset="images/bread-01.webp" />
+                  <img loading="lazy" src="images/bread-01.png" alt="クロワッサン" />
+                </picture>
+              </li>
+              <li>
+                <picture>
+                  <source type="image/avif" srcset="images/bread-02.avif" />
+                  <source type="image/webp" srcset="images/bread-02.webp" />
+                  <img loading="lazy" src="images/bread-02.png" alt="黒ごまのベーグル" />
+                </picture>
+              </li>
+              <li>
+                <picture>
+                  <source type="image/avif" srcset="images/bread-03.avif" />
+                  <source type="image/webp" srcset="images/bread-03.webp" />
+                  <img loading="lazy" src="images/bread-03.png" alt="ごまをのせた丸パン" />
+                </picture>
+              </li>
+              <li>
+                <picture>
+                  <source type="image/avif" srcset="images/bread-04.avif" />
+                  <source type="image/webp" srcset="images/bread-04.webp" />
+                  <img loading="lazy" src="images/bread-04.png" alt="カンパーニュ" />
+                </picture>
+              </li>
+              <li>
+                <picture>
+                  <source type="image/avif" srcset="images/bread-05.avif" />
+                  <source type="image/webp" srcset="images/bread-05.webp" />
+                  <img loading="lazy" src="images/bread-05.png" alt="ベーグル" />
+                </picture>
+              </li>
+              <li>
+                <picture>
+                  <source type="image/avif" srcset="images/bread-01.avif" />
+                  <source type="image/webp" srcset="images/bread-01.webp" />
+                  <img loading="lazy" src="images/bread-01.png" alt="" />
+                </picture>
+              </li>
+              <li>
+                <picture>
+                  <source type="image/avif" srcset="images/bread-02.avif" />
+                  <source type="image/webp" srcset="images/bread-02.webp" />
+                  <img loading="lazy" src="images/bread-02.png" alt="" />
+                </picture>
+              </li>
+              <li>
+                <picture>
+                  <source type="image/avif" srcset="images/bread-03.avif" />
+                  <source type="image/webp" srcset="images/bread-03.webp" />
+                  <img loading="lazy" src="images/bread-03.png" alt="" />
+                </picture>
+              </li>
             </ul>
             <ul aria-hidden="true">
-              <li><img loading="lazy" src="images/bread-01.png" alt="" /></li>
-              <li><img loading="lazy" src="images/bread-02.png" alt="" /></li>
-              <li><img loading="lazy" src="images/bread-03.png" alt="" /></li>
-              <li><img loading="lazy" src="images/bread-04.png" alt="" /></li>
-              <li><img loading="lazy" src="images/bread-05.png" alt="" /></li>
-              <li><img loading="lazy" src="images/bread-01.png" alt="" /></li>
-              <li><img loading="lazy" src="images/bread-02.png" alt="" /></li>
-              <li><img loading="lazy" src="images/bread-03.png" alt="" /></li>
+              <li>
+                <picture>
+                  <source type="image/avif" srcset="images/bread-01.avif" />
+                  <source type="image/webp" srcset="images/bread-01.webp" />
+                  <img loading="lazy" src="images/bread-01.png" alt="" />
+                </picture>
+              </li>
+              <li>
+                <picture>
+                  <source type="image/avif" srcset="images/bread-02.avif" />
+                  <source type="image/webp" srcset="images/bread-02.webp" />
+                  <img loading="lazy" src="images/bread-02.png" alt="" />
+                </picture>
+              </li>
+              <li>
+                <picture>
+                  <source type="image/avif" srcset="images/bread-03.avif" />
+                  <source type="image/webp" srcset="images/bread-03.webp" />
+                  <img loading="lazy" src="images/bread-03.png" alt="" />
+                </picture>
+              </li>
+              <li>
+                <picture>
+                  <source type="image/avif" srcset="images/bread-04.avif" />
+                  <source type="image/webp" srcset="images/bread-04.webp" />
+                  <img loading="lazy" src="images/bread-04.png" alt="" />
+                </picture>
+              </li>
+              <li>
+                <picture>
+                  <source type="image/avif" srcset="images/bread-05.avif" />
+                  <source type="image/webp" srcset="images/bread-05.webp" />
+                  <img loading="lazy" src="images/bread-05.png" alt="" />
+                </picture>
+              </li>
+              <li>
+                <picture>
+                  <source type="image/avif" srcset="images/bread-01.avif" />
+                  <source type="image/webp" srcset="images/bread-01.webp" />
+                  <img loading="lazy" src="images/bread-01.png" alt="" />
+                </picture>
+              </li>
+              <li>
+                <picture>
+                  <source type="image/avif" srcset="images/bread-02.avif" />
+                  <source type="image/webp" srcset="images/bread-02.webp" />
+                  <img loading="lazy" src="images/bread-02.png" alt="" />
+                </picture>
+              </li>
+              <li>
+                <picture>
+                  <source type="image/avif" srcset="images/bread-03.avif" />
+                  <source type="image/webp" srcset="images/bread-03.webp" />
+                  <img loading="lazy" src="images/bread-03.png" alt="" />
+                </picture>
+              </li>
             </ul>
           </div>
           <div class="btn-box item">
@@ -680,11 +846,15 @@
             <div class="about__boxs">
               <div class="about__box about__box--01 appear-slow">
                 <picture class="about__img about__img--01 item left">
+                  <source type="image/avif" srcset="images/hero-04-2732.avif 2x" />
+                  <source type="image/webp" srcset="images/hero-04-2732.webp 2x" />
                   <source srcset="images/hero-04@2x.jpg 2x" />
                   <img loading="lazy" src="images/hero-04.jpg" alt="ショーケースに並ぶパン" />
                 </picture>
                 <div class="about__text-box appear-slow item up">
                   <picture class="about__img--mini item">
+                    <source type="image/avif" srcset="images/bread-01@2x.avif 2x" />
+                    <source type="image/webp" srcset="images/bread-01@2x.webp 2x" />
                     <source srcset="images/bread-01@2x.png 2x" />
                     <img loading="lazy" src="images/bread-01.png" alt="" />
                   </picture>
@@ -698,6 +868,8 @@
               </div>
               <div class="about__box about__box--02 appear-slow">
                 <picture class="about__img about__img--02 item right">
+                  <source type="image/avif" srcset="images/hero-02-2732.avif 2x" />
+                  <source type="image/webp" srcset="images/hero-02-2732.webp 2x" />
                   <source srcset="images/hero-02@2x.jpg 2x" />
                   <img
                     loading="lazy"
@@ -714,6 +886,8 @@
                     日常を少し特別に彩っています。
                   </p>
                   <picture class="about__img--mini item">
+                    <source type="image/avif" srcset="images/bread-03@2x.avif 2x" />
+                    <source type="image/webp" srcset="images/bread-03@2x.webp 2x" />
                     <source srcset="images/bread-03@2x.png 2x" />
                     <img loading="lazy" src="images/bread-03.png" alt="" />
                   </picture>
@@ -730,7 +904,11 @@
 
         <section id="blog" class="blog">
           <div class="section-title-box item appear up">
-            <img loading="lazy" class="section-title-icon item" src="images/bread-03.png" alt="" />
+            <picture class="item">
+              <source type="image/avif" srcset="images/bread-03.avif" />
+              <source type="image/webp" srcset="images/bread-03.webp" />
+              <img loading="lazy" class="section-title-icon" src="images/bread-03.png" alt="" />
+            </picture>
             <p class="section-title-sub item">ブログ</p>
             <h2 class="section-title textAnimation item">Blog</h2>
           </div>
@@ -746,7 +924,11 @@
           <div class="blog__article-box appear-slow up">
             <a href="#blog" class="blog__article item" title="秋の味覚を楽しむ！新作パン3選">
               <div class="blog__article-img">
-                <img loading="lazy" src="images/hero-01.jpg" alt="" />
+                <picture>
+                  <source type="image/avif" srcset="images/hero-01-1366.avif" />
+                  <source type="image/webp" srcset="images/hero-01-1366.webp" />
+                  <img loading="lazy" src="images/hero-01.jpg" alt="" />
+                </picture>
               </div>
               <div class="blog__article-text-box">
                 <p class="blog__article-title">秋の味覚を楽しむ！新作パン3選</p>
@@ -759,7 +941,11 @@
               title="焼きたてパンの秘密—こだわりの製法と材料"
             >
               <div class="blog__article-img">
-                <img loading="lazy" src="images/hero-02.jpg" alt="" />
+                <picture>
+                  <source type="image/avif" srcset="images/hero-02-1366.avif" />
+                  <source type="image/webp" srcset="images/hero-02-1366.webp" />
+                  <img loading="lazy" src="images/hero-02.jpg" alt="" />
+                </picture>
               </div>
               <div class="blog__article-text-box">
                 <p class="blog__article-title">焼きたてパンの秘密—こだわりの製法と材料</p>
@@ -772,7 +958,11 @@
               title="お客様に愛されるパン屋の裏側—スタッフの声"
             >
               <div class="blog__article-img">
-                <img loading="lazy" src="images/hero-03.jpg" alt="" />
+                <picture>
+                  <source type="image/avif" srcset="images/hero-03-1366.avif" />
+                  <source type="image/webp" srcset="images/hero-03-1366.webp" />
+                  <img loading="lazy" src="images/hero-03.jpg" alt="" />
+                </picture>
               </div>
               <div class="blog__article-text-box">
                 <p class="blog__article-title">お客様に愛されるパン屋の裏側—スタッフの声</p>
@@ -787,7 +977,11 @@
 
         <section id="instagram" class="instagram">
           <div class="section-title-box item appear up">
-            <img loading="lazy" class="section-title-icon item" src="images/bread-04.png" alt="" />
+            <picture class="item">
+              <source type="image/avif" srcset="images/bread-04.avif" />
+              <source type="image/webp" srcset="images/bread-04.webp" />
+              <img loading="lazy" class="section-title-icon" src="images/bread-04.png" alt="" />
+            </picture>
             <p class="section-title-sub item">インスタグラム</p>
             <h2 class="section-title textAnimation item">Instagram</h2>
           </div>
@@ -801,50 +995,82 @@
           <div class="instagram__item-box item appear-slow up">
             <div class="instagram__item item">
               <div class="instagram__item-img">
-                <img loading="lazy" src="images/hero-01.jpg" alt="ごまをのせた丸パン" />
+                <picture>
+                  <source type="image/avif" srcset="images/hero-01-1366.avif" />
+                  <source type="image/webp" srcset="images/hero-01-1366.webp" />
+                  <img loading="lazy" src="images/hero-01.jpg" alt="ごまをのせた丸パン" />
+                </picture>
               </div>
             </div>
             <div class="instagram__item item">
               <div class="instagram__item-img">
-                <img
-                  loading="lazy"
-                  src="images/hero-02.jpg"
-                  alt="ブルーベリーとバターをのせたフレンチトースト"
-                />
+                <picture>
+                  <source type="image/avif" srcset="images/hero-02-1366.avif" />
+                  <source type="image/webp" srcset="images/hero-02-1366.webp" />
+                  <img
+                    loading="lazy"
+                    src="images/hero-02.jpg"
+                    alt="ブルーベリーとバターをのせたフレンチトースト"
+                  />
+                </picture>
               </div>
             </div>
             <div class="instagram__item item">
               <div class="instagram__item-img">
-                <img loading="lazy" src="images/hero-03.jpg" alt="焼きたてのクロワッサン" />
+                <picture>
+                  <source type="image/avif" srcset="images/hero-03-1366.avif" />
+                  <source type="image/webp" srcset="images/hero-03-1366.webp" />
+                  <img loading="lazy" src="images/hero-03.jpg" alt="焼きたてのクロワッサン" />
+                </picture>
               </div>
             </div>
             <div class="instagram__item item">
               <div class="instagram__item-img">
-                <img loading="lazy" src="images/hero-04.jpg" alt="ショーケースに並ぶパン" />
+                <picture>
+                  <source type="image/avif" srcset="images/hero-04-1366.avif" />
+                  <source type="image/webp" srcset="images/hero-04-1366.webp" />
+                  <img loading="lazy" src="images/hero-04.jpg" alt="ショーケースに並ぶパン" />
+                </picture>
               </div>
             </div>
             <div class="instagram__item item">
               <div class="instagram__item-img">
-                <img
-                  loading="lazy"
-                  src="images/hero-02.jpg"
-                  alt="ブルーベリーとバターをのせたフレンチトースト"
-                />
+                <picture>
+                  <source type="image/avif" srcset="images/hero-02-1366.avif" />
+                  <source type="image/webp" srcset="images/hero-02-1366.webp" />
+                  <img
+                    loading="lazy"
+                    src="images/hero-02.jpg"
+                    alt="ブルーベリーとバターをのせたフレンチトースト"
+                  />
+                </picture>
               </div>
             </div>
             <div class="instagram__item item">
               <div class="instagram__item-img">
-                <img loading="lazy" src="images/hero-03.jpg" alt="焼きたてのクロワッサン" />
+                <picture>
+                  <source type="image/avif" srcset="images/hero-03-1366.avif" />
+                  <source type="image/webp" srcset="images/hero-03-1366.webp" />
+                  <img loading="lazy" src="images/hero-03.jpg" alt="焼きたてのクロワッサン" />
+                </picture>
               </div>
             </div>
             <div class="instagram__item item">
               <div class="instagram__item-img">
-                <img loading="lazy" src="images/hero-04.jpg" alt="ショーケースに並ぶパン" />
+                <picture>
+                  <source type="image/avif" srcset="images/hero-04-1366.avif" />
+                  <source type="image/webp" srcset="images/hero-04-1366.webp" />
+                  <img loading="lazy" src="images/hero-04.jpg" alt="ショーケースに並ぶパン" />
+                </picture>
               </div>
             </div>
             <div class="instagram__item item">
               <div class="instagram__item-img">
-                <img loading="lazy" src="images/hero-01.jpg" alt="ごまをのせた丸パン" />
+                <picture>
+                  <source type="image/avif" srcset="images/hero-01-1366.avif" />
+                  <source type="image/webp" srcset="images/hero-01-1366.webp" />
+                  <img loading="lazy" src="images/hero-01.jpg" alt="ごまをのせた丸パン" />
+                </picture>
               </div>
             </div>
           </div>
@@ -858,17 +1084,20 @@
         <section id="access" class="access">
           <div class="access__wrap">
             <div class="section-title-box appear up">
-              <img
-                loading="lazy"
-                class="section-title-icon item"
-                src="images/bread-05.png"
-                alt=""
-              />
+              <picture class="item">
+                <source type="image/avif" srcset="images/bread-05.avif" />
+                <source type="image/webp" srcset="images/bread-05.webp" />
+                <img loading="lazy" class="section-title-icon" src="images/bread-05.png" alt="" />
+              </picture>
               <p class="section-title-sub item">アクセス</p>
               <h2 class="section-title textAnimation item">Access</h2>
             </div>
             <div class="access__img-box appear up">
-              <img class="item" loading="lazy" src="images/access.jpg" alt="店舗の外観" />
+              <picture class="item">
+                <source type="image/avif" srcset="images/access.avif" />
+                <source type="image/webp" srcset="images/access.webp" />
+                <img loading="lazy" src="images/access.jpg" alt="店舗の外観" />
+              </picture>
             </div>
             <div class="access__flex-box appear up">
               <div class="access__info-box item">

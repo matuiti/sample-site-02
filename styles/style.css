@@ -1201,6 +1201,7 @@ main {
 .news__bg-img {
   width: 50%;
   background-image: url(../../images/about-01.jpg);
+  background-image: image-set(url(../../images/about-01.avif) type("image/avif"), url(../../images/about-01.webp) type("image/webp"), url(../../images/about-01.jpg) type("image/jpeg"));
   background-repeat: no-repeat;
   background-size: cover;
   position: relative;
