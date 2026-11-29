@@ -4,6 +4,9 @@ class MobileMenu {
         this.DOM.btn = document.querySelector('.mobile-menu__btn');
         this.DOM.links = document.querySelectorAll('.mobile-menu__link');
         this.DOM.container = document.querySelector('#global-container');
+        this.DOM.menu = document.querySelector('#mobile-menu');
+        // 閉じているメニューの中には Tab でたどり着けないようにする(開いたら外す)
+        this.DOM.menu.inert = true;
         this.#addEvent();
     }
 
@@ -11,6 +14,7 @@ class MobileMenu {
         const isOpen = this.DOM.container.classList.toggle('menu-open');
         // 開閉の状態を支援技術に伝える
         this.DOM.btn.setAttribute('aria-expanded', String(isOpen));
+        this.DOM.menu.inert = !isOpen;
     }
 
     #handleLinkClick(e) {
