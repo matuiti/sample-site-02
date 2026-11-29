@@ -9,15 +9,15 @@ class TextAnimation {
 
     #splitText(el) {
         // ノードを走査する関数
-        const traverseNodes = (node) => {
-            if (node.nodeType === Node.TEXT_NODE && node.nodeValue.trim() !== "") {
+        const traverseNodes = node => {
+            if (node.nodeType === Node.TEXT_NODE && node.nodeValue.trim() !== '') {
                 // テキストノードの場合
                 const text = node.nodeValue.trim();
                 const fragment = document.createDocumentFragment(); // フラグメントに分割後のノードを一時的に格納
-                text.split("").forEach(char => {
+                text.split('').forEach(char => {
                     const span = document.createElement('span');
                     span.classList.add('char');
-                    span.innerHTML = char === " " ? "&nbsp;" : char; // 空白は &nbsp; に変換
+                    span.innerHTML = char === ' ' ? '&nbsp;' : char; // 空白は &nbsp; に変換
                     fragment.appendChild(span);
                 });
                 node.parentNode.replaceChild(fragment, node); // 元のテキストノードを置き換える
@@ -28,7 +28,6 @@ class TextAnimation {
         };
         traverseNodes(el); // DOMを走査開始
     }
-    
 }
 //実際にアニメーションを付与するクラス
 class TweenTextAnimation extends TextAnimation {
@@ -40,10 +39,10 @@ class TweenTextAnimation extends TextAnimation {
         // 親要素に inview クラスを追加
         this.DOM.el.classList.add('inview');
         // CSSで最適化をサポートする
-        this.DOM.chars.forEach((c) => {
+        this.DOM.chars.forEach(c => {
             gsap.set(c, {
                 display: 'inline-block',
-                willChange: 'transform, opacity', // 変更が予測されるプロパティ
+                willChange: 'transform, opacity' // 変更が予測されるプロパティ
             });
         });
         // アニメーションの適用
@@ -60,4 +59,3 @@ class TweenTextAnimation extends TextAnimation {
         });
     }
 }
-
