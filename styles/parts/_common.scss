@@ -3,19 +3,22 @@
 // html, bodyへのスタイルはindex.htmlにインラインで記述済み
 // fontの読み込みもindex.htmlにインラインで記述済み
 
-// 固定ヘッダーの下に、フォーカスした要素やリンク先が隠れないようにする(値はヘッダーの高さ)
+// 固定ヘッダーの下に、フォーカスした要素やリンク先が隠れないようにする。
+// 値はヘッダーの高さ + 8px(フォーカスの枠:outline-offset 2px + 太さ 2px が、ヘッダーに重ならないように)
+$scroll-padding: $header-h + 8px;
+$scroll-padding--sm: $header-h--sm + 8px;
 html {
-  scroll-padding-top: $header-h;
+  scroll-padding-top: $scroll-padding;
   @include mq(sm) {
-    scroll-padding-top: $header-h--sm;
+    scroll-padding-top: $scroll-padding--sm;
   }
 }
 // ページ内リンクで止まる位置は、scroll-padding-top を足す前と同じにする
-// (scroll-margin-top と scroll-padding-top は足し合わされるので、ヘッダーの高さを引く)
+// (scroll-margin-top と scroll-padding-top は足し合わされるので、同じだけ引く)
 section {
-  scroll-margin-top: calc(14em - #{$header-h});
+  scroll-margin-top: calc(14em - #{$scroll-padding});
   @include mq(sm) {
-    scroll-margin-top: calc(6em - #{$header-h--sm});
+    scroll-margin-top: calc(6em - #{$scroll-padding--sm});
   }
 }
 a {

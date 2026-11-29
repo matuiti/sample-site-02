@@ -555,20 +555,20 @@
   }
 }
 html {
-  scroll-padding-top: 110px;
+  scroll-padding-top: 118px;
 }
 @media screen and (max-width: 767px) {
   html {
-    scroll-padding-top: 80px;
+    scroll-padding-top: 88px;
   }
 }
 
 section {
-  scroll-margin-top: calc(14em - 110px);
+  scroll-margin-top: calc(14em - 118px);
 }
 @media screen and (max-width: 767px) {
   section {
-    scroll-margin-top: calc(6em - 80px);
+    scroll-margin-top: calc(6em - 88px);
   }
 }
 
