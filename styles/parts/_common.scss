@@ -25,15 +25,32 @@ li {
 a,
 button,
 .btn {
-  outline: none;
   -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
-  &:focus {
+  // マウスでクリックしたときはフォーカスの枠を出さない(:focus-visible に対応していないブラウザ向け)
+  &:focus:not(:focus-visible) {
     outline: none;
+  }
+  // キーボードで操作したときはフォーカスの枠を出す
+  // $black は明るい背景($base01 など)とのコントラスト比が 18:1 以上
+  &:focus-visible {
+    outline: 2px solid $black;
+    outline-offset: 2px;
   }
   &:active {
-    outline: none;
     -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
   }
+}
+// ヘッダーとフッターは背景が暗い($main1)ので白い枠にする(コントラスト比 9.6:1)
+.header,
+.footer {
+  & :focus-visible {
+    outline-color: $white;
+  }
+}
+// ヘッダーの中でも、モバイルメニューと開いたときのボタンは背景が明るいので黒い枠にする
+.mobile-menu :focus-visible,
+.menu-open .mobile-menu__btn:focus-visible {
+  outline-color: $black;
 }
 h3 {
   position: relative;
