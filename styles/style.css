@@ -818,7 +818,7 @@ h3::before {
   color: #e50000; /* 日曜日の列の色 */
 }
 .calendar #calendar-body .grayed-out {
-  color: #d3d3d3; /* グレーアウトされた日付 */
+  color: #757575; /* グレーアウトされた日付(背景とのコントラスト比 4.5:1 以上) */
 }
 .calendar #calendar-body .active {
   font-weight: bold; /* 今日の日付を強調表示 */
