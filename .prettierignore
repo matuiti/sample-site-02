@@ -1,0 +1,15 @@
+# 同梱ライブラリ
+scripts/vendors/
+
+# SCSS のコンパイル結果
+styles/style.css
+styles/loader.css
+*.map
+
+# フォントと画像
+fonts/
+images/
+
+# 手で管理するファイル(整形の対象外)
+README.md
+.vscode/

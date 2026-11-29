@@ -1,0 +1,25 @@
+{
+  "printWidth": 100,
+  "tabWidth": 2,
+  "useTabs": false,
+  "semi": true,
+  "singleQuote": true,
+  "trailingComma": "none",
+  "arrowParens": "avoid",
+  "endOfLine": "lf",
+  "htmlWhitespaceSensitivity": "css",
+  "overrides": [
+    {
+      "files": "*.js",
+      "options": { "tabWidth": 4 }
+    },
+    {
+      "files": "*.scss",
+      "options": { "singleQuote": false, "trailingComma": "es5" }
+    },
+    {
+      "files": "*.html",
+      "options": { "singleQuote": false }
+    }
+  ]
+}
