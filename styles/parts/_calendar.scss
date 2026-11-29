@@ -44,15 +44,13 @@
     // border-radius: 50%;
   }
   & #calendar-body {
-    & .grayed-out {
-      color: #d3d3d3;
-    }
     & .saturday {
       color: $saturday; /* 土曜日の列の色 */
     }
     & .sunday {
       color: $sunday; /* 日曜日の列の色 */
     }
+    // 土日の列より後に書き、前後の月の日付は土日でもグレーにする
     & .grayed-out {
       color: #d3d3d3; /* グレーアウトされた日付 */
     }
