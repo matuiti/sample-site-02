@@ -584,17 +584,18 @@ a,
 button,
 .btn {
   -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+  outline: 2px none black;
+  outline-offset: 2px;
 }
 a:focus:not(:focus-visible),
 button:focus:not(:focus-visible),
 .btn:focus:not(:focus-visible) {
-  outline: none;
+  outline-style: none;
 }
 a:focus-visible,
 button:focus-visible,
 .btn:focus-visible {
   outline: 2px solid black;
-  outline-offset: 2px;
 }
 a:active,
 button:active,
@@ -602,12 +603,17 @@ button:active,
   -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
 }
 
-.header :focus-visible,
+.header a, .header button, .header :focus-visible,
+.footer a,
+.footer button,
 .footer :focus-visible {
   outline-color: white;
 }
 
+.mobile-menu a,
+.mobile-menu button,
 .mobile-menu :focus-visible,
+.menu-open .mobile-menu__btn,
 .menu-open .mobile-menu__btn:focus-visible {
   outline-color: black;
 }
