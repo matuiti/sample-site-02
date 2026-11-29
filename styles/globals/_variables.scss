@@ -12,7 +12,7 @@ $main1: #782b28;
 $accent: #e91e1e;
 
 $bgc-body: $base01;
-$bgc-btn: $accent;
+$bgc-btn: #e81d1d; // $accent より少し濃い赤。白い文字とのコントラスト比 4.5:1 以上
 $color-btn: $white;
 
 $bgc-header: $main1;
