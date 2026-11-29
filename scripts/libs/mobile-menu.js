@@ -4,13 +4,7 @@ class MobileMenu {
         this.DOM.btn = document.querySelector('.mobile-menu__btn');
         this.DOM.links = document.querySelectorAll('.mobile-menu__link');
         this.DOM.container = document.querySelector('#global-container');
-        this.isTouchCapable = 'ontouchstart' in window;
-        this.eventType = this.#getEventType();
         this.#addEvent();
-    }
-
-    #getEventType() {
-        return this.isTouchCapable ? 'touchstart' : 'click';
     }
 
     #toggle() {
@@ -20,8 +14,6 @@ class MobileMenu {
     }
 
     #handleLinkClick(e) {
-        // タッチイベントが発生した場合、クリックイベントを無視
-        if (this.isTouchCapable && e.type === 'click') return;
         // メニューを閉じる
         this.#toggle();
         // リンク先に遷移させる
@@ -30,14 +22,11 @@ class MobileMenu {
     }
 
     #addEvent() {
-        // preventDefault() を呼ばないので passive にする(touchstart でスクロールを妨げない)
-        this.DOM.btn.addEventListener(this.eventType, this.#toggle.bind(this), { passive: true });
+        // タッチ・マウス・キーボード・支援技術のどれで操作しても click が1回だけ発生するので、
+        // click だけを使う(touchstart も使うと二重に発火したり、キーボードで開けなくなったりする)
+        this.DOM.btn.addEventListener('click', this.#toggle.bind(this));
 
         this.DOM.links.forEach(link => {
-            // touchstart と click の両方のイベントを設定
-            link.addEventListener('touchstart', this.#handleLinkClick.bind(this), {
-                passive: true
-            });
             link.addEventListener('click', this.#handleLinkClick.bind(this));
         });
     }

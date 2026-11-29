@@ -25,7 +25,7 @@
   - `scripts/libs/text-animation.js`: テキストノードを走査し安全に分割 → GSAP で最適化設定（will-change 管理）
   - `scripts/main.js`: 観測対象の束ねとヘッダー/トップボタンの状態管理
 - モバイルメニュー
-  - `scripts/libs/mobile-menu.js`: タッチ端末を検出し `touchstart`/`click` の二重発火を抑制。開閉は `#global-container` のクラス切替と、ボタンの `aria-expanded` の更新のみでシンプル化
+  - `scripts/libs/mobile-menu.js`: ボタンとメニュー内のリンクは `click` だけで動かし、タッチ・マウス・キーボードのどれでも1回だけ発火する。開閉は `#global-container` のクラス切替と、ボタンの `aria-expanded` の更新のみでシンプル化
 - カレンダー
   - `scripts/libs/calendar.js`: 依存なしで月送り・本日強調。月曜始まりに調整
 - パフォーマンス
