@@ -36,4 +36,15 @@
   .about__img--mini {
     transition: none !important;
   }
+
+  // モバイルメニューのスライドを止める(開閉はすぐに切り替わる)
+  .mobile-menu {
+    transition: none;
+  }
+
+  // スクロールの表示(3つの丸)の点滅を止め、丸は表示したままにする
+  .scroll-indicator .circle {
+    animation: none;
+    opacity: 1;
+  }
 }

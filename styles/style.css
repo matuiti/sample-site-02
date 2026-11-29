@@ -1908,6 +1908,13 @@ main {
   .about__img--mini {
     transition: none !important;
   }
+  .mobile-menu {
+    transition: none;
+  }
+  .scroll-indicator .circle {
+    animation: none;
+    opacity: 1;
+  }
 }
 
 /*# sourceMappingURL=style.css.map */
