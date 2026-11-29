@@ -14,7 +14,9 @@ class MobileMenu {
     }
 
     #toggle() {
-        this.DOM.container.classList.toggle('menu-open');
+        const isOpen = this.DOM.container.classList.toggle('menu-open');
+        // 開閉の状態を支援技術に伝える
+        this.DOM.btn.setAttribute('aria-expanded', String(isOpen));
     }
 
     #handleLinkClick(e) {
