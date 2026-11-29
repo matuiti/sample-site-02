@@ -84,6 +84,13 @@
     opacity: 1;
   }
 
+  // 明るい背景にも暗い背景(フッター)にも重なるので、黒い枠の内側に白い輪を足して、どちらでも見えるようにする
+  &:focus-visible {
+    box-shadow:
+      0 0 0 2px $white,
+      0 4px 8px rgba(0, 0, 0, 0.2);
+  }
+
   //hoverが利用できるデバイスへの指定
   @include hover {
     background-color: $base02;

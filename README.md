@@ -5,7 +5,7 @@
 ### デモ/スクリーンショット
 
 - ローカルでそのまま `index.html` を開いて確認できます。
-- 画像やフォントは同梱、ネットワークはライブラリ読み込みのみ（`scripts/vendors`）。
+- 画像やフォントは同梱、ネットワークはライブラリ読み込みのみ（`scripts/vendors`）。ただし Googleマップの埋め込み（iframe）は外部（google.com）から読み込みます。
 
 ### 主要機能
 
@@ -25,7 +25,7 @@
   - `scripts/libs/text-animation.js`: テキストノードを走査し安全に分割 → GSAP で最適化設定（will-change 管理）
   - `scripts/main.js`: 観測対象の束ねとヘッダー/トップボタンの状態管理
 - モバイルメニュー
-  - `scripts/libs/mobile-menu.js`: タッチ端末を検出し `touchstart`/`click` の二重発火を抑制。開閉は `#global-container` のクラス切替のみでシンプル化
+  - `scripts/libs/mobile-menu.js`: ボタンとメニュー内のリンクは `click` だけで動かし、タッチ・マウス・キーボードのどれでも1回だけ発火する。開閉は `#global-container` のクラス切替と、ボタンの `aria-expanded` の更新のみでシンプル化
 - カレンダー
   - `scripts/libs/calendar.js`: 依存なしで月送り・本日強調。月曜始まりに調整
 - パフォーマンス
@@ -75,7 +75,8 @@
 ### 開発メモ
 
 - SCSS はコンパイル済みの `style.css` を同梱。必要に応じて任意の SASS ツールで再ビルドしてください
-- ベンダーライブラリはすべて同梱（CDN 依存なし）
+- SCSS のコンパイル(Dart Sass 1.83.4、expanded 形式、.map あり): `npx sass@1.83.4 --style=expanded styles/style.scss:styles/style.css styles/loader.scss:styles/loader.css`
+- ベンダーライブラリはすべて同梱（CDN 依存なし）。Googleマップの埋め込みだけは外部から読み込む
 
 ### コード整形
 

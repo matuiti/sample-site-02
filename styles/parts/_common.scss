@@ -3,10 +3,22 @@
 // html, bodyへのスタイルはindex.htmlにインラインで記述済み
 // fontの読み込みもindex.htmlにインラインで記述済み
 
-section {
-  scroll-margin-top: 14em;
+// 固定ヘッダーの下に、フォーカスした要素やリンク先が隠れないようにする。
+// 値はヘッダーの高さ + 8px(フォーカスの枠:outline-offset 2px + 太さ 2px が、ヘッダーに重ならないように)
+$scroll-padding: $header-h + 8px;
+$scroll-padding--sm: $header-h--sm + 8px;
+html {
+  scroll-padding-top: $scroll-padding;
   @include mq(sm) {
-    scroll-margin-top: 6em;
+    scroll-padding-top: $scroll-padding--sm;
+  }
+}
+// ページ内リンクで止まる位置は、scroll-padding-top を足す前と同じにする
+// (scroll-margin-top と scroll-padding-top は足し合わされるので、同じだけ引く)
+section {
+  scroll-margin-top: calc(14em - #{$scroll-padding});
+  @include mq(sm) {
+    scroll-margin-top: calc(6em - #{$scroll-padding--sm});
   }
 }
 a {
@@ -25,15 +37,41 @@ li {
 a,
 button,
 .btn {
-  outline: none;
   -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
-  &:focus {
-    outline: none;
+  // 枠の太さ・色・位置は、フォーカスしていないときにも決めておき、フォーカスしたときは線の種類だけを変える。
+  // (多くの要素に transition: all があり、太さや色まで変えると、フォーカスしてからしばらく
+  //  枠が見えにくい色のままになるため。線の種類は少しずつは変わらず、すぐに切り替わる)
+  outline: 2px none $black;
+  outline-offset: 2px;
+  // マウスでクリックしたときはフォーカスの枠を出さない(:focus-visible に対応していないブラウザ向け)
+  &:focus:not(:focus-visible) {
+    outline-style: none;
+  }
+  // キーボードで操作したときはフォーカスの枠を出す
+  // $black は明るい背景($base01 など)とのコントラスト比が 18:1 以上
+  &:focus-visible {
+    outline: 2px solid $black;
   }
   &:active {
-    outline: none;
     -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
   }
+}
+// ヘッダーとフッターは背景が暗い($main1)ので白い枠にする(コントラスト比 9.6:1)
+.header,
+.footer {
+  & a,
+  & button,
+  & :focus-visible {
+    outline-color: $white;
+  }
+}
+// ヘッダーの中でも、モバイルメニューと開いたときのボタンは背景が明るいので黒い枠にする
+.mobile-menu a,
+.mobile-menu button,
+.mobile-menu :focus-visible,
+.menu-open .mobile-menu__btn,
+.menu-open .mobile-menu__btn:focus-visible {
+  outline-color: $black;
 }
 h3 {
   position: relative;
@@ -152,4 +190,18 @@ h3 {
   opacity: 0;
   transform: translateY(-1em);
   display: inline-block;
+}
+
+// 画面には出さず、読み上げには伝える(見出しなど)
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
 }

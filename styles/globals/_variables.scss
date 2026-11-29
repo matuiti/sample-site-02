@@ -1,7 +1,8 @@
 $white: white;
 $black: black;
-$gray: gray;
+$gray: #6e6e6e; // 見出しの小見出し。明るい背景(#fff3b8)とのコントラスト比 4.5:1 以上
 $gray-border: #888;
+$color-blog-date: #757575; // ブログの日付。背景(#fffdf4)とのコントラスト比 4.5:1 以上
 $transparent: transparent;
 
 $box-shadow: 0 0 1rem rgba(0, 0, 0, 0.1);
@@ -12,7 +13,7 @@ $main1: #782b28;
 $accent: #e91e1e;
 
 $bgc-body: $base01;
-$bgc-btn: $accent;
+$bgc-btn: #e81d1d; // $accent より少し濃い赤。白い文字とのコントラスト比 4.5:1 以上
 $color-btn: $white;
 
 $bgc-header: $main1;
@@ -40,4 +41,4 @@ $icon-title-h: 40px;
 $icon-title-h--sm: 24px;
 
 $saturday: blue;
-$sunday: red;
+$sunday: #e50000; // カレンダーの日曜。背景(#fffdf4、今日の黄色)とのコントラスト比 4.5:1 以上

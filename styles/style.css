@@ -171,7 +171,6 @@
   display: none;
   background-color: unset;
   border: none;
-  outline: none !important;
   cursor: pointer;
   width: 36px;
   height: 28px;
@@ -262,9 +261,8 @@
 .btn {
   position: relative;
   display: inline-block;
-  background-color: #e91e1e;
+  background-color: #e81d1d;
   color: white;
-  width: -moz-max-content;
   width: max-content;
   min-width: 32rem;
   padding: 1.2em 2.6em 1.2em 2.4em;
@@ -342,6 +340,9 @@
   visibility: visible;
   opacity: 1;
 }
+.top-button:focus-visible {
+  box-shadow: 0 0 0 2px white, 0 4px 8px rgba(0, 0, 0, 0.2);
+}
 @media (hover: hover) and (pointer: fine) {
   .top-button:hover {
     background-color: rgba(255, 255, 255, 0.6);
@@ -393,23 +394,20 @@
   position: absolute;
   left: 0;
   top: 0;
-  -o-object-fit: cover;
-     object-fit: cover;
+  object-fit: cover;
 }
 @media screen and (max-width: 959px) {
   .hero__slider :is(img, source) {
     width: 100%;
     height: calc(100svh - 80px);
-    -o-object-fit: cover;
-       object-fit: cover;
+    object-fit: cover;
   }
 }
 @media screen and (max-width: 767px) {
   .hero__slider :is(img, source) {
     width: 100%;
     height: calc(100svh - 80px);
-    -o-object-fit: cover;
-       object-fit: cover;
+    object-fit: cover;
   }
 }
 .hero__slider.inview :is(img, source) {
@@ -556,12 +554,21 @@
     opacity: 0;
   }
 }
+html {
+  scroll-padding-top: 118px;
+}
+@media screen and (max-width: 767px) {
+  html {
+    scroll-padding-top: 88px;
+  }
+}
+
 section {
-  scroll-margin-top: 14em;
+  scroll-margin-top: calc(14em - 118px);
 }
 @media screen and (max-width: 767px) {
   section {
-    scroll-margin-top: 6em;
+    scroll-margin-top: calc(6em - 88px);
   }
 }
 
@@ -582,16 +589,42 @@ li {
   list-style: none;
 }
 
-a, button, .btn {
-  outline: none;
+a,
+button,
+.btn {
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+  outline: 2px none black;
+  outline-offset: 2px;
+}
+a:focus:not(:focus-visible),
+button:focus:not(:focus-visible),
+.btn:focus:not(:focus-visible) {
+  outline-style: none;
+}
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid black;
+}
+a:active,
+button:active,
+.btn:active {
   -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
 }
-a:focus, button:focus, .btn:focus {
-  outline: none;
+
+.header a, .header button, .header :focus-visible,
+.footer a,
+.footer button,
+.footer :focus-visible {
+  outline-color: white;
 }
-a:active, button:active, .btn:active {
-  outline: none;
-  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+
+.mobile-menu a,
+.mobile-menu button,
+.mobile-menu :focus-visible,
+.menu-open .mobile-menu__btn,
+.menu-open .mobile-menu__btn:focus-visible {
+  outline-color: black;
 }
 
 h3 {
@@ -686,7 +719,7 @@ h3::before {
   }
 }
 .section-title-sub {
-  color: gray;
+  color: #6e6e6e;
   font-size: 1.4rem;
   line-height: 1;
   letter-spacing: 0.1em;
@@ -738,6 +771,19 @@ h3::before {
   display: inline-block;
 }
 
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
 .calendar {
   background-color: rgba(255, 255, 255, 0.6);
   border-radius: 8px;
@@ -774,17 +820,14 @@ h3::before {
   background-color: #ffc107;
   color: black;
 }
-.calendar #calendar-body .grayed-out {
-  color: #d3d3d3;
-}
 .calendar #calendar-body .saturday {
   color: blue; /* 土曜日の列の色 */
 }
 .calendar #calendar-body .sunday {
-  color: red; /* 日曜日の列の色 */
+  color: #e50000; /* 日曜日の列の色 */
 }
 .calendar #calendar-body .grayed-out {
-  color: #d3d3d3; /* グレーアウトされた日付 */
+  color: #757575; /* グレーアウトされた日付(背景とのコントラスト比 4.5:1 以上) */
 }
 .calendar #calendar-body .active {
   font-weight: bold; /* 今日の日付を強調表示 */
@@ -792,7 +835,7 @@ h3::before {
 }
 
 #global-container {
-  background-color: #FFF3B8;
+  background-color: #fff3b8;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -862,8 +905,7 @@ h3::before {
 }
 .header__ul {
   display: flex;
-  -moz-column-gap: 3.2rem;
-       column-gap: 3.2rem;
+  column-gap: 3.2rem;
   row-gap: 1.2rem;
   flex-wrap: wrap;
   justify-content: center;
@@ -972,8 +1014,7 @@ h3::before {
 @media screen and (max-width: 767px) {
   .footer__ul {
     flex-direction: column;
-    -moz-column-gap: 5.2rem;
-         column-gap: 5.2rem;
+    column-gap: 5.2rem;
     row-gap: 2.4rem;
     flex-wrap: wrap;
     max-height: 20rem;
@@ -1421,8 +1462,7 @@ main {
   width: 100%;
   height: 100%;
   aspect-ratio: 700/290;
-  -o-object-fit: cover;
-     object-fit: cover;
+  object-fit: cover;
 }
 @media screen and (max-width: 959px) {
   .about__img img {
@@ -1538,8 +1578,7 @@ main {
 .blog__article-img img {
   height: 24rem;
   width: 100%;
-  -o-object-fit: cover;
-     object-fit: cover;
+  object-fit: cover;
 }
 @media screen and (max-width: 959px) {
   .blog__article-img img {
@@ -1579,7 +1618,7 @@ main {
 .blog__article-date {
   font-size: 1.2rem;
   font-weight: normal;
-  color: #888;
+  color: #757575;
 }
 .blog .btn-box {
   margin-top: 12rem;
@@ -1632,8 +1671,7 @@ main {
 }
 .instagram__item-img img {
   aspect-ratio: 1/1;
-  -o-object-fit: cover;
-     object-fit: cover;
+  object-fit: cover;
   border-radius: 0.6rem;
 }
 .instagram .btn-box {
@@ -1854,4 +1892,38 @@ main {
   left: 0;
   width: 100%;
   height: 100%;
-}/*# sourceMappingURL=style.css.map */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__slider :is(img, source) {
+    animation: none !important;
+    transform: none;
+  }
+  .hero__slider picture:nth-child(2) :is(img, source) {
+    opacity: 1;
+  }
+  .menu__loop-box > ul {
+    animation: none !important;
+  }
+  .char {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .appear > .item,
+  .appear-slow > .item:not(.about__img--mini) {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .about__img--mini {
+    transition: none !important;
+  }
+  .mobile-menu {
+    transition: none;
+  }
+  .scroll-indicator .circle {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/*# sourceMappingURL=style.css.map */
