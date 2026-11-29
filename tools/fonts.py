@@ -137,8 +137,15 @@ def collect_chars():
         add(f"{f}(インラインの CSS の content)", css_contents("".join(p.styles)))
     for f in JS_FILES:
         add(f"{f}(文字列)", js_strings((ROOT / f).read_text(encoding="utf-8")))
+    css_all = "".join(p.styles)
     for f in CSS_FILES:
-        add(f"{f}(content)", css_contents((ROOT / f).read_text(encoding="utf-8")))
+        src = (ROOT / f).read_text(encoding="utf-8")
+        css_all += src
+        add(f"{f}(content)", css_contents(src))
+    # 行の省略(line-clamp / text-overflow: ellipsis)では、ブラウザが「…」を描く。
+    # フォントにないと「...」で代用され、見た目が変わる
+    if re.search(r"line-clamp\s*:|text-overflow\s*:\s*ellipsis", css_all):
+        add("CSS の行の省略(…)", "…")
     return found
 
 
