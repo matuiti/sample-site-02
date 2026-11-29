@@ -3,10 +3,19 @@
 // html, bodyへのスタイルはindex.htmlにインラインで記述済み
 // fontの読み込みもindex.htmlにインラインで記述済み
 
-section {
-  scroll-margin-top: 14em;
+// 固定ヘッダーの下に、フォーカスした要素やリンク先が隠れないようにする(値はヘッダーの高さ)
+html {
+  scroll-padding-top: $header-h;
   @include mq(sm) {
-    scroll-margin-top: 6em;
+    scroll-padding-top: $header-h--sm;
+  }
+}
+// ページ内リンクで止まる位置は、scroll-padding-top を足す前と同じにする
+// (scroll-margin-top と scroll-padding-top は足し合わされるので、ヘッダーの高さを引く)
+section {
+  scroll-margin-top: calc(14em - #{$header-h});
+  @include mq(sm) {
+    scroll-margin-top: calc(6em - #{$header-h--sm});
   }
 }
 a {

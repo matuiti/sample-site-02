@@ -554,12 +554,21 @@
     opacity: 0;
   }
 }
+html {
+  scroll-padding-top: 110px;
+}
+@media screen and (max-width: 767px) {
+  html {
+    scroll-padding-top: 80px;
+  }
+}
+
 section {
-  scroll-margin-top: 14em;
+  scroll-margin-top: calc(14em - 110px);
 }
 @media screen and (max-width: 767px) {
   section {
-    scroll-margin-top: 6em;
+    scroll-margin-top: calc(6em - 80px);
   }
 }
 
