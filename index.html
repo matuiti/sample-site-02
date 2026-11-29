@@ -229,16 +229,24 @@
         }
       });
     </script>
-    <!-- スマホ用Hero画像（スペーサー~2枚目）を事前に読み込む -->
-    <link rel="preload" href="images/hero-spacer-sp.jpg" as="image" media="(max-width: 767px)" />
-    <link rel="preload" href="images/hero-spacer-sp@2x.jpg" as="image" media="(max-width: 767px)" />
-    <link rel="preload" href="images/hero-01-sp.jpg" as="image" media="(max-width: 767px)" />
-    <link rel="preload" href="images/hero-01-sp@2x.jpg" as="image" media="(max-width: 767px)" />
-    <!-- スマホ以外用Hero画像（スペーサー~2枚目）を事前に読み込む -->
-    <link rel="preload" href="images/hero-spacer.jpg" as="image" media="(min-width: 768px)" />
-    <link rel="preload" href="images/hero-spacer@2x.jpg" as="image" media="(min-width: 768px)" />
-    <link rel="preload" href="images/hero-01.jpg" as="image" media="(min-width: 768px)" />
-    <link rel="preload" href="images/hero-01@2x.jpg" as="image" media="(min-width: 768px)" />
+    <!-- 最初に表示されるヒーロー画像(hero-01)だけを、画面の幅に合わせて先に読み込む -->
+    <!-- imagesrcset は <picture> の <source> と同じにして、同じ画像を選ばせる -->
+    <link
+      rel="preload"
+      as="image"
+      href="images/hero-01-sp.jpg"
+      imagesrcset="images/hero-01-sp.jpg, images/hero-01-sp@2x.jpg 2x"
+      media="(max-width: 767px)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="images/hero-01@2x.jpg"
+      imagesrcset="images/hero-01@2x.jpg 2x"
+      media="(min-width: 768px)"
+      fetchpriority="high"
+    />
     <link rel="stylesheet" href="styles/style.css" />
     <script src="scripts/vendors/gsap.min.js" defer></script>
     <script src="scripts/libs/mobile-menu.js" defer></script>
@@ -460,7 +468,7 @@
                   media="(max-width: 767px)"
                 />
                 <source srcset="images/hero-01@2x.jpg 2x" />
-                <img src="images/hero-01.jpg" alt="ごまをのせた丸パン" />
+                <img src="images/hero-01.jpg" alt="ごまをのせた丸パン" fetchpriority="high" />
               </picture>
               <picture>
                 <source
