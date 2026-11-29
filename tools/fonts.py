@@ -1,8 +1,12 @@
-"""Web フォントのサブセット(woff2)を作り直す・確かめるスクリプト。
+"""Web フォント(woff2)を作り直す・確かめるスクリプト。
+
+- Noto Sans JP / Noto Serif JP: ページで使う文字に絞ったサブセットにする
+- Lato: サブセット化せず、元の ttf を WOFF2 に圧縮するだけ(OFL の予約フォント名 "Lato" があり、
+  OFL-FAQ 2.2 では WOFF/WOFF2 への圧縮だけなら改変にあたらないため)
 
 使い方(リポジトリのルートで実行):
     python tools/fonts.py build   # 文字を集めて fonts/*.woff2 を作り直す
-    python tools/fonts.py check   # ページで使っている文字がサブセットに入っているか照合する
+    python tools/fonts.py check   # 使っている文字が入っているか、Lato が元の ttf と同じかを確かめる
     python tools/fonts.py chars   # 集めた文字を表示する
 
 必要なもの: fonttools と brotli(pip install fonttools==4.56.0 brotli==1.1.0)
@@ -40,7 +44,6 @@ def ranges(*pairs):
 
 
 ASCII = ranges((0x20, 0x7E))
-LATIN1 = ranges((0xA0, 0xFF))
 JA_EXTRA = (
     ASCII
     | ranges((0x3040, 0x309F))  # ひらがな
@@ -49,14 +52,15 @@ JA_EXTRA = (
     | ranges((0xFF00, 0xFFEF))  # 全角英数・全角記号、半角カナ
     | {0xA0}  # text-animation.js が空白を &nbsp; に置き換えるため
 )
-LATO_EXTRA = ASCII | LATIN1
 
 # (元の ttf, 出力する woff2, 種類)
+#   "ja":       サブセット化して WOFF2 にする
+#   "compress": サブセット化せず、WOFF2 に圧縮するだけ(フォントのデータは変えない)
 FONTS = [
-    ("Lato-Regular.ttf", "Lato-Regular.woff2", "latin"),
-    ("Lato-Italic.ttf", "Lato-Italic.woff2", "latin"),
-    ("Lato-Bold.ttf", "Lato-Bold.woff2", "latin"),
-    ("Lato-BoldItalic.ttf", "Lato-BoldItalic.woff2", "latin"),
+    ("Lato-Regular.ttf", "Lato-Regular.woff2", "compress"),
+    ("Lato-Italic.ttf", "Lato-Italic.woff2", "compress"),
+    ("Lato-Bold.ttf", "Lato-Bold.woff2", "compress"),
+    ("Lato-BoldItalic.ttf", "Lato-BoldItalic.woff2", "compress"),
     ("NotoSansJP-Medium.ttf", "NotoSansJP-Medium.woff2", "ja"),
     ("NotoSansJP-Bold.ttf", "NotoSansJP-Bold.woff2", "ja"),
     ("NotoSansJP-Black.ttf", "NotoSansJP-Black.woff2", "ja"),
@@ -166,13 +170,12 @@ def source_path(name):
     return p
 
 
-def target_unicodes(kind, src, used):
-    if kind == "ja":
-        return JA_EXTRA | used
-    # Lato: Basic Latin と Latin-1 に加え、元の Lato が持っていてページで使っている文字も入れる
-    # (入れないと別のフォントで表示されて見た目が変わるため)
-    cmap = set(TTFont(src, lazy=True).getBestCmap())
-    return LATO_EXTRA | (used & cmap)
+def compress_only(src, out):
+    """フォントのデータを変えずに WOFF2 に圧縮する(グリフ・名前・ヒンティング・OpenType の機能はそのまま)。"""
+    font = TTFont(src, recalcBBoxes=False, recalcTimestamp=False)
+    font.flavor = "woff2"
+    font.save(out)
+    return font
 
 
 def build():
@@ -181,7 +184,12 @@ def build():
     rows = []
     for src_name, out_name, kind in FONTS:
         src = source_path(src_name)
-        unicodes = target_unicodes(kind, src, used)
+        out = OUT_DIR / out_name
+        if kind == "compress":
+            font = compress_only(src, out)
+            rows.append((src_name, src.stat().st_size, out_name, out.stat().st_size, len(font.getBestCmap())))
+            continue
+        unicodes = JA_EXTRA | used
         opts = subset.Options()
         opts.flavor = "woff2"
         opts.layout_features = ["*"]  # palt など、すべての OpenType 機能を残す
@@ -193,7 +201,6 @@ def build():
         s = subset.Subsetter(opts)
         s.populate(unicodes=unicodes)
         s.subset(font)
-        out = OUT_DIR / out_name
         subset.save_font(font, str(out), opts)
         rows.append((src_name, src.stat().st_size, out_name, out.stat().st_size, len(font.getBestCmap())))
     print(f"{'元の ttf':<26}{'元の大きさ':>14}  {'woff2':<26}{'大きさ':>10}  文字数")
@@ -203,15 +210,50 @@ def build():
 
 # ---------------------------------------------------------------- 照合
 
+def same_as_source(src, out):
+    """WOFF2 を開き直して、元の ttf とフォントのデータが同じかを確かめる。違う項目のリストを返す。"""
+    a, b = TTFont(src), TTFont(out)
+    diffs = []
+    if a.getGlyphOrder() != b.getGlyphOrder():
+        diffs.append("glyph order")
+    if sorted(a.keys()) != sorted(b.keys()):
+        diffs.append(f"tables {sorted(set(a.keys()) ^ set(b.keys()))}")
+    for tag in sorted(set(a.keys()) & set(b.keys()) - {"GlyphOrder"}):
+        if tag == "loca":  # glyf から作られる位置の表なので、glyf の比較に含める
+            continue
+        if tag == "glyf":
+            ga, gb = a["glyf"], b["glyf"]
+            if any(ga[g].compile(ga) != gb[g].compile(gb) for g in a.getGlyphOrder()):
+                diffs.append("glyf")
+            continue
+        if tag == "head":
+            # checkSumAdjustment はファイル全体から計算する値なので除く。
+            # flags の bit 11(0x0800)は、WOFF2 の仕様で圧縮のときに立てると決まっている印なので除く
+            ha, hb = dict(vars(a["head"])), dict(vars(b["head"]))
+            for h in (ha, hb):
+                h.pop("checkSumAdjustment", None)
+                h["flags"] &= ~0x0800
+            if ha != hb:
+                diffs.append("head")
+            continue
+        if a[tag].compile(a) != b[tag].compile(b):
+            diffs.append(tag)
+    return diffs
+
+
 def check():
     used = used_chars()
     ok = True
     for src_name, out_name, kind in FONTS:
+        if kind == "compress":
+            diffs = same_as_source(source_path(src_name), OUT_DIR / out_name)
+            n = len(TTFont(OUT_DIR / out_name).getGlyphOrder())
+            result = "同じ" if not diffs else "違う: " + ", ".join(diffs)
+            print(f"{out_name:<26} 元の ttf と同じか: {result}(グリフ {n})")
+            ok &= not diffs
+            continue
         sub = set(TTFont(OUT_DIR / out_name).getBestCmap())
-        if kind == "ja":
-            want = used
-        else:
-            want = used & set(TTFont(source_path(src_name), lazy=True).getBestCmap())
+        want = used
         missing = sorted(want - sub)
         status = "OK" if not missing else "足りない文字あり"
         print(f"{out_name:<26} 必要 {len(want):>4} 文字 / 入っている {len(want) - len(missing):>4} 文字  {status}")
@@ -221,7 +263,7 @@ def check():
     # どのフォントにも入っていない文字(元の ttf にもない文字は、整形前からほかのフォントで表示されている)
     all_sub = set().union(*(set(TTFont(OUT_DIR / o).getBestCmap()) for _, o, _ in FONTS))
     nowhere = sorted(used - all_sub)
-    print(f"\nどのサブセットにもない文字: {len(nowhere)}")
+    print(f"\nどのフォントにもない文字: {len(nowhere)}")
     for c in nowhere:
         print(f"    U+{c:04X} {chr(c)!r}")
     return ok and not nowhere
