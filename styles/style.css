@@ -1869,4 +1869,29 @@ main {
   height: 100%;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .hero__slider :is(img, source) {
+    animation: none !important;
+    transform: none;
+  }
+  .hero__slider picture:nth-child(2) :is(img, source) {
+    opacity: 1;
+  }
+  .menu__loop-box > ul {
+    animation: none !important;
+  }
+  .char {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .appear > .item,
+  .appear-slow > .item:not(.about__img--mini) {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .about__img--mini {
+    transition: none !important;
+  }
+}
+
 /*# sourceMappingURL=style.css.map */

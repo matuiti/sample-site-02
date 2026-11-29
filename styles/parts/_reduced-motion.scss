@@ -1,0 +1,39 @@
+// 「視差効果を減らす」「動きを減らす」を設定している利用者向け。
+// 動きを止め、内容は最初からすべて見える状態にする。
+// ほかのファイルより後に読み込み、同じ詳細度のルールより優先させる。
+@media (prefers-reduced-motion: reduce) {
+  // ヒーローのスライダー:切り替えと拡大を止め、1枚目の写真を表示する
+  // (1つ目の picture は高さを確保するためのスペーサー)
+  .hero__slider {
+    & :is(img, source) {
+      animation: none !important;
+      transform: none;
+    }
+    & picture:nth-child(2) :is(img, source) {
+      opacity: 1;
+    }
+  }
+
+  // メニュー画像の横ループを止める
+  .menu__loop-box > ul {
+    animation: none !important;
+  }
+
+  // 文字アニメーション(text-animation.js)の各文字を最初から表示する
+  .char {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  // スクロールで出てくる演出(.appear / .appear-slow)を、最初から表示した状態にする
+  .appear > .item,
+  .appear-slow > .item:not(.about__img--mini) {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  // About の小さな飾りの画像は .inview で位置が決まるので、フェードだけをなくす
+  .about__img--mini {
+    transition: none !important;
+  }
+}

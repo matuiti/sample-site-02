@@ -2,3 +2,4 @@
 @use "parts/mobile-menu";
 @use "parts/section-hero";
 @use "pages/home";
+@use "parts/reduced-motion"; // 動きを減らす設定。ほかより後に読み込む
