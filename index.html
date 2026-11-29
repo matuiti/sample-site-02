@@ -229,16 +229,28 @@
         }
       });
     </script>
-    <!-- スマホ用Hero画像（スペーサー~2枚目）を事前に読み込む -->
-    <link rel="preload" href="images/hero-spacer-sp.jpg" as="image" media="(max-width: 767px)" />
-    <link rel="preload" href="images/hero-spacer-sp@2x.jpg" as="image" media="(max-width: 767px)" />
-    <link rel="preload" href="images/hero-01-sp.jpg" as="image" media="(max-width: 767px)" />
-    <link rel="preload" href="images/hero-01-sp@2x.jpg" as="image" media="(max-width: 767px)" />
-    <!-- スマホ以外用Hero画像（スペーサー~2枚目）を事前に読み込む -->
-    <link rel="preload" href="images/hero-spacer.jpg" as="image" media="(min-width: 768px)" />
-    <link rel="preload" href="images/hero-spacer@2x.jpg" as="image" media="(min-width: 768px)" />
-    <link rel="preload" href="images/hero-01.jpg" as="image" media="(min-width: 768px)" />
-    <link rel="preload" href="images/hero-01@2x.jpg" as="image" media="(min-width: 768px)" />
+    <!-- 最初に表示されるヒーロー画像(hero-01)だけを、画面の幅に合わせて先に読み込む -->
+    <!-- imagesrcset は <picture> の <source> と同じにして、同じ画像を選ばせる -->
+    <link
+      rel="preload"
+      as="image"
+      href="images/hero-01-sp-1080.avif"
+      imagesrcset="images/hero-01-sp-767.avif 767w, images/hero-01-sp-1080.avif 1080w, images/hero-01-sp-1534.avif 1534w"
+      imagesizes="calc(max(100vw, (100vh - 80px) * 0.5623) * 1.2)"
+      type="image/avif"
+      media="(max-width: 767px)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="images/hero-01-2048.avif"
+      imagesrcset="images/hero-01-600.avif 600w, images/hero-01-1200.avif 1200w, images/hero-01-1366.avif 1366w, images/hero-01-2048.avif 2048w, images/hero-01-2732.avif 2732w"
+      imagesizes="(max-width: 959px) calc(max(100vw, (100vh - 80px) * 2.277) * 1.2), calc(max(min(100vw, 1200px), (100vh - 110px) * 2.277) * 1.2)"
+      type="image/avif"
+      media="(min-width: 768px)"
+      fetchpriority="high"
+    />
     <link rel="stylesheet" href="styles/style.css" />
     <script src="scripts/vendors/gsap.min.js" defer></script>
     <script src="scripts/libs/mobile-menu.js" defer></script>
@@ -356,17 +368,17 @@
             <ul class="header__sns appear up">
               <li class="item">
                 <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">
-                  <img src="images/icon-instagram.svg" alt="Instagram" />
+                  <img src="images/icon-instagram.svg" width="31" height="31" alt="Instagram" />
                 </a>
               </li>
               <li class="item">
                 <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">
-                  <img src="images/icon-facebook.svg" alt="Facebook" />
+                  <img src="images/icon-facebook.svg" width="28" height="28" alt="Facebook" />
                 </a>
               </li>
               <li class="item">
                 <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer">
-                  <img src="images/icon-x.svg" alt="X" />
+                  <img src="images/icon-x.svg" width="29" height="28" alt="X" />
                 </a>
               </li>
             </ul>
@@ -419,17 +431,17 @@
             <ul class="mobile-menu__sns">
               <li>
                 <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">
-                  <img src="images/icon-instagram.svg" alt="Instagram" />
+                  <img src="images/icon-instagram.svg" width="31" height="31" alt="Instagram" />
                 </a>
               </li>
               <li>
                 <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">
-                  <img src="images/icon-facebook.svg" alt="Facebook" />
+                  <img src="images/icon-facebook.svg" width="28" height="28" alt="Facebook" />
                 </a>
               </li>
               <li>
                 <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer">
-                  <img src="images/icon-x.svg" alt="X" />
+                  <img src="images/icon-x.svg" width="29" height="28" alt="X" />
                 </a>
               </li>
             </ul>
@@ -448,47 +460,327 @@
             <div class="hero__slider">
               <picture>
                 <source
-                  srcset="images/hero-spacer-sp.jpg, images/hero-spacer-sp@2x.jpg 2x"
+                  type="image/avif"
+                  srcset="
+                    images/hero-01-sp-767.avif   767w,
+                    images/hero-01-sp-1080.avif 1080w,
+                    images/hero-01-sp-1534.avif 1534w
+                  "
+                  sizes="calc(max(100vw, (100vh - 80px) * 0.5623) * 1.2)"
                   media="(max-width: 767px)"
+                  width="767"
+                  height="1364"
                 />
-                <source srcset="images/hero-spacer@2x.jpg 2x" />
-                <img src="images/hero-spacer.jpg" alt="" />
+                <source
+                  type="image/webp"
+                  srcset="
+                    images/hero-01-sp-767.webp   767w,
+                    images/hero-01-sp-1080.webp 1080w,
+                    images/hero-01-sp-1534.webp 1534w
+                  "
+                  sizes="calc(max(100vw, (100vh - 80px) * 0.5623) * 1.2)"
+                  media="(max-width: 767px)"
+                  width="767"
+                  height="1364"
+                />
+                <source
+                  srcset="images/hero-01-sp.jpg 767w, images/hero-01-sp@2x.jpg 1534w"
+                  sizes="calc(max(100vw, (100vh - 80px) * 0.5623) * 1.2)"
+                  media="(max-width: 767px)"
+                  width="767"
+                  height="1364"
+                />
+                <source
+                  type="image/avif"
+                  srcset="
+                    images/hero-01-600.avif   600w,
+                    images/hero-01-1200.avif 1200w,
+                    images/hero-01-1366.avif 1366w,
+                    images/hero-01-2048.avif 2048w,
+                    images/hero-01-2732.avif 2732w
+                  "
+                  sizes="(max-width: 959px) calc(max(100vw, (100vh - 80px) * 2.277) * 1.2), calc(max(min(100vw, 1200px), (100vh - 110px) * 2.277) * 1.2)"
+                />
+                <source
+                  type="image/webp"
+                  srcset="
+                    images/hero-01-600.webp   600w,
+                    images/hero-01-1200.webp 1200w,
+                    images/hero-01-1366.webp 1366w,
+                    images/hero-01-2048.webp 2048w,
+                    images/hero-01-2732.webp 2732w
+                  "
+                  sizes="(max-width: 959px) calc(max(100vw, (100vh - 80px) * 2.277) * 1.2), calc(max(min(100vw, 1200px), (100vh - 110px) * 2.277) * 1.2)"
+                />
+                <source
+                  srcset="images/hero-01.jpg 1366w, images/hero-01@2x.jpg 2732w"
+                  sizes="(max-width: 959px) calc(max(100vw, (100vh - 80px) * 2.277) * 1.2), calc(max(min(100vw, 1200px), (100vh - 110px) * 2.277) * 1.2)"
+                />
+                <img src="images/hero-01.jpg" width="1366" height="600" alt="" />
               </picture>
               <picture>
                 <source
-                  srcset="images/hero-01-sp.jpg, images/hero-01-sp@2x.jpg 2x"
+                  type="image/avif"
+                  srcset="
+                    images/hero-01-sp-767.avif   767w,
+                    images/hero-01-sp-1080.avif 1080w,
+                    images/hero-01-sp-1534.avif 1534w
+                  "
+                  sizes="calc(max(100vw, (100vh - 80px) * 0.5623) * 1.2)"
                   media="(max-width: 767px)"
+                  width="767"
+                  height="1364"
                 />
-                <source srcset="images/hero-01@2x.jpg 2x" />
-                <img src="images/hero-01.jpg" alt="ごまをのせた丸パン" />
+                <source
+                  type="image/webp"
+                  srcset="
+                    images/hero-01-sp-767.webp   767w,
+                    images/hero-01-sp-1080.webp 1080w,
+                    images/hero-01-sp-1534.webp 1534w
+                  "
+                  sizes="calc(max(100vw, (100vh - 80px) * 0.5623) * 1.2)"
+                  media="(max-width: 767px)"
+                  width="767"
+                  height="1364"
+                />
+                <source
+                  srcset="images/hero-01-sp.jpg 767w, images/hero-01-sp@2x.jpg 1534w"
+                  sizes="calc(max(100vw, (100vh - 80px) * 0.5623) * 1.2)"
+                  media="(max-width: 767px)"
+                  width="767"
+                  height="1364"
+                />
+                <source
+                  type="image/avif"
+                  srcset="
+                    images/hero-01-600.avif   600w,
+                    images/hero-01-1200.avif 1200w,
+                    images/hero-01-1366.avif 1366w,
+                    images/hero-01-2048.avif 2048w,
+                    images/hero-01-2732.avif 2732w
+                  "
+                  sizes="(max-width: 959px) calc(max(100vw, (100vh - 80px) * 2.277) * 1.2), calc(max(min(100vw, 1200px), (100vh - 110px) * 2.277) * 1.2)"
+                />
+                <source
+                  type="image/webp"
+                  srcset="
+                    images/hero-01-600.webp   600w,
+                    images/hero-01-1200.webp 1200w,
+                    images/hero-01-1366.webp 1366w,
+                    images/hero-01-2048.webp 2048w,
+                    images/hero-01-2732.webp 2732w
+                  "
+                  sizes="(max-width: 959px) calc(max(100vw, (100vh - 80px) * 2.277) * 1.2), calc(max(min(100vw, 1200px), (100vh - 110px) * 2.277) * 1.2)"
+                />
+                <source
+                  srcset="images/hero-01.jpg 1366w, images/hero-01@2x.jpg 2732w"
+                  sizes="(max-width: 959px) calc(max(100vw, (100vh - 80px) * 2.277) * 1.2), calc(max(min(100vw, 1200px), (100vh - 110px) * 2.277) * 1.2)"
+                />
+                <img
+                  src="images/hero-01.jpg"
+                  width="1366"
+                  height="600"
+                  alt="ごまをのせた丸パン"
+                  fetchpriority="high"
+                />
               </picture>
               <picture>
                 <source
-                  srcset="images/hero-02-sp.jpg, images/hero-02-sp@2x.jpg 2x"
+                  type="image/avif"
+                  srcset="
+                    images/hero-02-sp-767.avif   767w,
+                    images/hero-02-sp-1080.avif 1080w,
+                    images/hero-02-sp-1534.avif 1534w
+                  "
+                  sizes="calc(max(100vw, (100vh - 80px) * 0.5623) * 1.2)"
                   media="(max-width: 767px)"
+                  width="767"
+                  height="1364"
                 />
-                <source srcset="images/hero-02@2x.jpg 2x" />
+                <source
+                  type="image/webp"
+                  srcset="
+                    images/hero-02-sp-767.webp   767w,
+                    images/hero-02-sp-1080.webp 1080w,
+                    images/hero-02-sp-1534.webp 1534w
+                  "
+                  sizes="calc(max(100vw, (100vh - 80px) * 0.5623) * 1.2)"
+                  media="(max-width: 767px)"
+                  width="767"
+                  height="1364"
+                />
+                <source
+                  srcset="images/hero-02-sp.jpg 767w, images/hero-02-sp@2x.jpg 1534w"
+                  sizes="calc(max(100vw, (100vh - 80px) * 0.5623) * 1.2)"
+                  media="(max-width: 767px)"
+                  width="767"
+                  height="1364"
+                />
+                <source
+                  type="image/avif"
+                  srcset="
+                    images/hero-02-600.avif   600w,
+                    images/hero-02-1200.avif 1200w,
+                    images/hero-02-1366.avif 1366w,
+                    images/hero-02-2048.avif 2048w,
+                    images/hero-02-2732.avif 2732w
+                  "
+                  sizes="(max-width: 959px) calc(max(100vw, (100vh - 80px) * 2.277) * 1.2), calc(max(min(100vw, 1200px), (100vh - 110px) * 2.277) * 1.2)"
+                />
+                <source
+                  type="image/webp"
+                  srcset="
+                    images/hero-02-600.webp   600w,
+                    images/hero-02-1200.webp 1200w,
+                    images/hero-02-1366.webp 1366w,
+                    images/hero-02-2048.webp 2048w,
+                    images/hero-02-2732.webp 2732w
+                  "
+                  sizes="(max-width: 959px) calc(max(100vw, (100vh - 80px) * 2.277) * 1.2), calc(max(min(100vw, 1200px), (100vh - 110px) * 2.277) * 1.2)"
+                />
+                <source
+                  srcset="images/hero-02.jpg 1366w, images/hero-02@2x.jpg 2732w"
+                  sizes="(max-width: 959px) calc(max(100vw, (100vh - 80px) * 2.277) * 1.2), calc(max(min(100vw, 1200px), (100vh - 110px) * 2.277) * 1.2)"
+                />
                 <img
                   loading="lazy"
                   src="images/hero-02.jpg"
+                  width="1366"
+                  height="600"
                   alt="ブルーベリーとバターをのせたフレンチトースト"
                 />
               </picture>
               <picture>
                 <source
-                  srcset="images/hero-03-sp.jpg, images/hero-03-sp@2x.jpg 2x"
+                  type="image/avif"
+                  srcset="
+                    images/hero-03-sp-767.avif   767w,
+                    images/hero-03-sp-1080.avif 1080w,
+                    images/hero-03-sp-1534.avif 1534w
+                  "
+                  sizes="calc(max(100vw, (100vh - 80px) * 0.5623) * 1.2)"
                   media="(max-width: 767px)"
+                  width="767"
+                  height="1364"
                 />
-                <source srcset="images/hero-03@2x.jpg 2x" />
-                <img loading="lazy" src="images/hero-03.jpg" alt="焼きたてのクロワッサン" />
+                <source
+                  type="image/webp"
+                  srcset="
+                    images/hero-03-sp-767.webp   767w,
+                    images/hero-03-sp-1080.webp 1080w,
+                    images/hero-03-sp-1534.webp 1534w
+                  "
+                  sizes="calc(max(100vw, (100vh - 80px) * 0.5623) * 1.2)"
+                  media="(max-width: 767px)"
+                  width="767"
+                  height="1364"
+                />
+                <source
+                  srcset="images/hero-03-sp.jpg 767w, images/hero-03-sp@2x.jpg 1534w"
+                  sizes="calc(max(100vw, (100vh - 80px) * 0.5623) * 1.2)"
+                  media="(max-width: 767px)"
+                  width="767"
+                  height="1364"
+                />
+                <source
+                  type="image/avif"
+                  srcset="
+                    images/hero-03-600.avif   600w,
+                    images/hero-03-1200.avif 1200w,
+                    images/hero-03-1366.avif 1366w,
+                    images/hero-03-2048.avif 2048w,
+                    images/hero-03-2732.avif 2732w
+                  "
+                  sizes="(max-width: 959px) calc(max(100vw, (100vh - 80px) * 2.277) * 1.2), calc(max(min(100vw, 1200px), (100vh - 110px) * 2.277) * 1.2)"
+                />
+                <source
+                  type="image/webp"
+                  srcset="
+                    images/hero-03-600.webp   600w,
+                    images/hero-03-1200.webp 1200w,
+                    images/hero-03-1366.webp 1366w,
+                    images/hero-03-2048.webp 2048w,
+                    images/hero-03-2732.webp 2732w
+                  "
+                  sizes="(max-width: 959px) calc(max(100vw, (100vh - 80px) * 2.277) * 1.2), calc(max(min(100vw, 1200px), (100vh - 110px) * 2.277) * 1.2)"
+                />
+                <source
+                  srcset="images/hero-03.jpg 1366w, images/hero-03@2x.jpg 2732w"
+                  sizes="(max-width: 959px) calc(max(100vw, (100vh - 80px) * 2.277) * 1.2), calc(max(min(100vw, 1200px), (100vh - 110px) * 2.277) * 1.2)"
+                />
+                <img
+                  loading="lazy"
+                  src="images/hero-03.jpg"
+                  width="1366"
+                  height="600"
+                  alt="焼きたてのクロワッサン"
+                />
               </picture>
               <picture>
                 <source
-                  srcset="images/hero-04-sp.jpg, images/hero-04-sp@2x.jpg 2x"
+                  type="image/avif"
+                  srcset="
+                    images/hero-04-sp-767.avif   767w,
+                    images/hero-04-sp-1080.avif 1080w,
+                    images/hero-04-sp-1534.avif 1534w
+                  "
+                  sizes="calc(max(100vw, (100vh - 80px) * 0.5623) * 1.2)"
                   media="(max-width: 767px)"
+                  width="767"
+                  height="1364"
                 />
-                <source srcset="images/hero-04@2x.jpg 2x" />
-                <img loading="lazy" src="images/hero-04.jpg" alt="ショーケースに並ぶパン" />
+                <source
+                  type="image/webp"
+                  srcset="
+                    images/hero-04-sp-767.webp   767w,
+                    images/hero-04-sp-1080.webp 1080w,
+                    images/hero-04-sp-1534.webp 1534w
+                  "
+                  sizes="calc(max(100vw, (100vh - 80px) * 0.5623) * 1.2)"
+                  media="(max-width: 767px)"
+                  width="767"
+                  height="1364"
+                />
+                <source
+                  srcset="images/hero-04-sp.jpg 767w, images/hero-04-sp@2x.jpg 1534w"
+                  sizes="calc(max(100vw, (100vh - 80px) * 0.5623) * 1.2)"
+                  media="(max-width: 767px)"
+                  width="767"
+                  height="1364"
+                />
+                <source
+                  type="image/avif"
+                  srcset="
+                    images/hero-04-600.avif   600w,
+                    images/hero-04-1200.avif 1200w,
+                    images/hero-04-1366.avif 1366w,
+                    images/hero-04-2048.avif 2048w,
+                    images/hero-04-2732.avif 2732w
+                  "
+                  sizes="(max-width: 959px) calc(max(100vw, (100vh - 80px) * 2.277) * 1.2), calc(max(min(100vw, 1200px), (100vh - 110px) * 2.277) * 1.2)"
+                />
+                <source
+                  type="image/webp"
+                  srcset="
+                    images/hero-04-600.webp   600w,
+                    images/hero-04-1200.webp 1200w,
+                    images/hero-04-1366.webp 1366w,
+                    images/hero-04-2048.webp 2048w,
+                    images/hero-04-2732.webp 2732w
+                  "
+                  sizes="(max-width: 959px) calc(max(100vw, (100vh - 80px) * 2.277) * 1.2), calc(max(min(100vw, 1200px), (100vh - 110px) * 2.277) * 1.2)"
+                />
+                <source
+                  srcset="images/hero-04.jpg 1366w, images/hero-04@2x.jpg 2732w"
+                  sizes="(max-width: 959px) calc(max(100vw, (100vh - 80px) * 2.277) * 1.2), calc(max(min(100vw, 1200px), (100vh - 110px) * 2.277) * 1.2)"
+                />
+                <img
+                  loading="lazy"
+                  src="images/hero-04.jpg"
+                  width="1366"
+                  height="600"
+                  alt="ショーケースに並ぶパン"
+                />
               </picture>
             </div>
 
@@ -579,7 +871,18 @@
         </section>
         <section id="news" class="news appear-slow up">
           <div class="section-title-box appear up item">
-            <img loading="lazy" class="section-title-icon item" src="images/bread-01.png" alt="" />
+            <picture class="item">
+              <source type="image/avif" srcset="images/bread-01.avif" />
+              <source type="image/webp" srcset="images/bread-01.webp" />
+              <img
+                loading="lazy"
+                class="section-title-icon"
+                src="images/bread-01.png"
+                width="177"
+                height="91"
+                alt=""
+              />
+            </picture>
             <p class="section-title-sub item">最新のお知らせ</p>
             <h2 class="section-title item textAnimation">News</h2>
           </div>
@@ -629,7 +932,18 @@
 
         <section id="menu" class="menu appear-slow up">
           <div class="section-title-box item appear up">
-            <img loading="lazy" class="section-title-icon item" src="images/bread-02.png" alt="" />
+            <picture class="item">
+              <source type="image/avif" srcset="images/bread-02.avif" />
+              <source type="image/webp" srcset="images/bread-02.webp" />
+              <img
+                loading="lazy"
+                class="section-title-icon"
+                src="images/bread-02.png"
+                width="189"
+                height="170"
+                alt=""
+              />
+            </picture>
             <p class="section-title-sub item">メニュー</p>
             <h2 class="section-title textAnimation item">Menu</h2>
           </div>
@@ -641,24 +955,150 @@
           </div>
           <div class="menu__loop-box item">
             <ul>
-              <li><img loading="lazy" src="images/bread-01.png" alt="クロワッサン" /></li>
-              <li><img loading="lazy" src="images/bread-02.png" alt="黒ごまのベーグル" /></li>
-              <li><img loading="lazy" src="images/bread-03.png" alt="ごまをのせた丸パン" /></li>
-              <li><img loading="lazy" src="images/bread-04.png" alt="カンパーニュ" /></li>
-              <li><img loading="lazy" src="images/bread-05.png" alt="ベーグル" /></li>
-              <li><img loading="lazy" src="images/bread-01.png" alt="" /></li>
-              <li><img loading="lazy" src="images/bread-02.png" alt="" /></li>
-              <li><img loading="lazy" src="images/bread-03.png" alt="" /></li>
+              <li>
+                <picture>
+                  <source type="image/avif" srcset="images/bread-01.avif" />
+                  <source type="image/webp" srcset="images/bread-01.webp" />
+                  <img
+                    loading="lazy"
+                    src="images/bread-01.png"
+                    width="177"
+                    height="91"
+                    alt="クロワッサン"
+                  />
+                </picture>
+              </li>
+              <li>
+                <picture>
+                  <source type="image/avif" srcset="images/bread-02.avif" />
+                  <source type="image/webp" srcset="images/bread-02.webp" />
+                  <img
+                    loading="lazy"
+                    src="images/bread-02.png"
+                    width="189"
+                    height="170"
+                    alt="黒ごまのベーグル"
+                  />
+                </picture>
+              </li>
+              <li>
+                <picture>
+                  <source type="image/avif" srcset="images/bread-03.avif" />
+                  <source type="image/webp" srcset="images/bread-03.webp" />
+                  <img
+                    loading="lazy"
+                    src="images/bread-03.png"
+                    width="169"
+                    height="152"
+                    alt="ごまをのせた丸パン"
+                  />
+                </picture>
+              </li>
+              <li>
+                <picture>
+                  <source type="image/avif" srcset="images/bread-04.avif" />
+                  <source type="image/webp" srcset="images/bread-04.webp" />
+                  <img
+                    loading="lazy"
+                    src="images/bread-04.png"
+                    width="168"
+                    height="169"
+                    alt="カンパーニュ"
+                  />
+                </picture>
+              </li>
+              <li>
+                <picture>
+                  <source type="image/avif" srcset="images/bread-05.avif" />
+                  <source type="image/webp" srcset="images/bread-05.webp" />
+                  <img
+                    loading="lazy"
+                    src="images/bread-05.png"
+                    width="174"
+                    height="160"
+                    alt="ベーグル"
+                  />
+                </picture>
+              </li>
+              <li>
+                <picture>
+                  <source type="image/avif" srcset="images/bread-01.avif" />
+                  <source type="image/webp" srcset="images/bread-01.webp" />
+                  <img loading="lazy" src="images/bread-01.png" width="177" height="91" alt="" />
+                </picture>
+              </li>
+              <li>
+                <picture>
+                  <source type="image/avif" srcset="images/bread-02.avif" />
+                  <source type="image/webp" srcset="images/bread-02.webp" />
+                  <img loading="lazy" src="images/bread-02.png" width="189" height="170" alt="" />
+                </picture>
+              </li>
+              <li>
+                <picture>
+                  <source type="image/avif" srcset="images/bread-03.avif" />
+                  <source type="image/webp" srcset="images/bread-03.webp" />
+                  <img loading="lazy" src="images/bread-03.png" width="169" height="152" alt="" />
+                </picture>
+              </li>
             </ul>
             <ul aria-hidden="true">
-              <li><img loading="lazy" src="images/bread-01.png" alt="" /></li>
-              <li><img loading="lazy" src="images/bread-02.png" alt="" /></li>
-              <li><img loading="lazy" src="images/bread-03.png" alt="" /></li>
-              <li><img loading="lazy" src="images/bread-04.png" alt="" /></li>
-              <li><img loading="lazy" src="images/bread-05.png" alt="" /></li>
-              <li><img loading="lazy" src="images/bread-01.png" alt="" /></li>
-              <li><img loading="lazy" src="images/bread-02.png" alt="" /></li>
-              <li><img loading="lazy" src="images/bread-03.png" alt="" /></li>
+              <li>
+                <picture>
+                  <source type="image/avif" srcset="images/bread-01.avif" />
+                  <source type="image/webp" srcset="images/bread-01.webp" />
+                  <img loading="lazy" src="images/bread-01.png" width="177" height="91" alt="" />
+                </picture>
+              </li>
+              <li>
+                <picture>
+                  <source type="image/avif" srcset="images/bread-02.avif" />
+                  <source type="image/webp" srcset="images/bread-02.webp" />
+                  <img loading="lazy" src="images/bread-02.png" width="189" height="170" alt="" />
+                </picture>
+              </li>
+              <li>
+                <picture>
+                  <source type="image/avif" srcset="images/bread-03.avif" />
+                  <source type="image/webp" srcset="images/bread-03.webp" />
+                  <img loading="lazy" src="images/bread-03.png" width="169" height="152" alt="" />
+                </picture>
+              </li>
+              <li>
+                <picture>
+                  <source type="image/avif" srcset="images/bread-04.avif" />
+                  <source type="image/webp" srcset="images/bread-04.webp" />
+                  <img loading="lazy" src="images/bread-04.png" width="168" height="169" alt="" />
+                </picture>
+              </li>
+              <li>
+                <picture>
+                  <source type="image/avif" srcset="images/bread-05.avif" />
+                  <source type="image/webp" srcset="images/bread-05.webp" />
+                  <img loading="lazy" src="images/bread-05.png" width="174" height="160" alt="" />
+                </picture>
+              </li>
+              <li>
+                <picture>
+                  <source type="image/avif" srcset="images/bread-01.avif" />
+                  <source type="image/webp" srcset="images/bread-01.webp" />
+                  <img loading="lazy" src="images/bread-01.png" width="177" height="91" alt="" />
+                </picture>
+              </li>
+              <li>
+                <picture>
+                  <source type="image/avif" srcset="images/bread-02.avif" />
+                  <source type="image/webp" srcset="images/bread-02.webp" />
+                  <img loading="lazy" src="images/bread-02.png" width="189" height="170" alt="" />
+                </picture>
+              </li>
+              <li>
+                <picture>
+                  <source type="image/avif" srcset="images/bread-03.avif" />
+                  <source type="image/webp" srcset="images/bread-03.webp" />
+                  <img loading="lazy" src="images/bread-03.png" width="169" height="152" alt="" />
+                </picture>
+              </li>
             </ul>
           </div>
           <div class="btn-box item">
@@ -672,13 +1112,46 @@
             <div class="about__boxs">
               <div class="about__box about__box--01 appear-slow">
                 <picture class="about__img about__img--01 item left">
-                  <source srcset="images/hero-04@2x.jpg 2x" />
-                  <img loading="lazy" src="images/hero-04.jpg" alt="ショーケースに並ぶパン" />
+                  <source
+                    type="image/avif"
+                    srcset="
+                      images/hero-04-600.avif   600w,
+                      images/hero-04-1200.avif 1200w,
+                      images/hero-04-1366.avif 1366w,
+                      images/hero-04-2048.avif 2048w,
+                      images/hero-04-2732.avif 2732w
+                    "
+                    sizes="(max-width: 767px) 134vw, (max-width: 959px) 535px, 600px"
+                  />
+                  <source
+                    type="image/webp"
+                    srcset="
+                      images/hero-04-600.webp   600w,
+                      images/hero-04-1200.webp 1200w,
+                      images/hero-04-1366.webp 1366w,
+                      images/hero-04-2048.webp 2048w,
+                      images/hero-04-2732.webp 2732w
+                    "
+                    sizes="(max-width: 767px) 134vw, (max-width: 959px) 535px, 600px"
+                  />
+                  <source
+                    srcset="images/hero-04.jpg 1366w, images/hero-04@2x.jpg 2732w"
+                    sizes="(max-width: 767px) 134vw, (max-width: 959px) 535px, 600px"
+                  />
+                  <img
+                    loading="lazy"
+                    src="images/hero-04.jpg"
+                    width="1366"
+                    height="600"
+                    alt="ショーケースに並ぶパン"
+                  />
                 </picture>
                 <div class="about__text-box appear-slow item up">
                   <picture class="about__img--mini item">
+                    <source type="image/avif" srcset="images/bread-01@2x.avif 2x" />
+                    <source type="image/webp" srcset="images/bread-01@2x.webp 2x" />
                     <source srcset="images/bread-01@2x.png 2x" />
-                    <img loading="lazy" src="images/bread-01.png" alt="" />
+                    <img loading="lazy" src="images/bread-01.png" width="177" height="91" alt="" />
                   </picture>
                   <p class="about__text about__text--01 text-message item">
                     ようこそ、<span class="font-en">Kumanopan</span>へ。<br />
@@ -690,10 +1163,37 @@
               </div>
               <div class="about__box about__box--02 appear-slow">
                 <picture class="about__img about__img--02 item right">
-                  <source srcset="images/hero-02@2x.jpg 2x" />
+                  <source
+                    type="image/avif"
+                    srcset="
+                      images/hero-02-600.avif   600w,
+                      images/hero-02-1200.avif 1200w,
+                      images/hero-02-1366.avif 1366w,
+                      images/hero-02-2048.avif 2048w,
+                      images/hero-02-2732.avif 2732w
+                    "
+                    sizes="(max-width: 767px) 134vw, (max-width: 959px) 535px, 600px"
+                  />
+                  <source
+                    type="image/webp"
+                    srcset="
+                      images/hero-02-600.webp   600w,
+                      images/hero-02-1200.webp 1200w,
+                      images/hero-02-1366.webp 1366w,
+                      images/hero-02-2048.webp 2048w,
+                      images/hero-02-2732.webp 2732w
+                    "
+                    sizes="(max-width: 767px) 134vw, (max-width: 959px) 535px, 600px"
+                  />
+                  <source
+                    srcset="images/hero-02.jpg 1366w, images/hero-02@2x.jpg 2732w"
+                    sizes="(max-width: 767px) 134vw, (max-width: 959px) 535px, 600px"
+                  />
                   <img
                     loading="lazy"
                     src="images/hero-02.jpg"
+                    width="1366"
+                    height="600"
                     alt="ブルーベリーとバターをのせたフレンチトースト"
                   />
                 </picture>
@@ -706,8 +1206,10 @@
                     日常を少し特別に彩っています。
                   </p>
                   <picture class="about__img--mini item">
+                    <source type="image/avif" srcset="images/bread-03@2x.avif 2x" />
+                    <source type="image/webp" srcset="images/bread-03@2x.webp 2x" />
                     <source srcset="images/bread-03@2x.png 2x" />
-                    <img loading="lazy" src="images/bread-03.png" alt="" />
+                    <img loading="lazy" src="images/bread-03.png" width="169" height="152" alt="" />
                   </picture>
                 </div>
               </div>
@@ -722,7 +1224,18 @@
 
         <section id="blog" class="blog">
           <div class="section-title-box item appear up">
-            <img loading="lazy" class="section-title-icon item" src="images/bread-03.png" alt="" />
+            <picture class="item">
+              <source type="image/avif" srcset="images/bread-03.avif" />
+              <source type="image/webp" srcset="images/bread-03.webp" />
+              <img
+                loading="lazy"
+                class="section-title-icon"
+                src="images/bread-03.png"
+                width="169"
+                height="152"
+                alt=""
+              />
+            </picture>
             <p class="section-title-sub item">ブログ</p>
             <h2 class="section-title textAnimation item">Blog</h2>
           </div>
@@ -738,7 +1251,31 @@
           <div class="blog__article-box appear-slow up">
             <a href="#blog" class="blog__article item" title="秋の味覚を楽しむ！新作パン3選">
               <div class="blog__article-img">
-                <img loading="lazy" src="images/hero-01.jpg" alt="" />
+                <picture>
+                  <source
+                    type="image/avif"
+                    srcset="
+                      images/hero-01-600.avif   600w,
+                      images/hero-01-1200.avif 1200w,
+                      images/hero-01-1366.avif 1366w,
+                      images/hero-01-2048.avif 2048w,
+                      images/hero-01-2732.avif 2732w
+                    "
+                    sizes="(max-width: 767px) 392px, (max-width: 959px) 501px, 546px"
+                  />
+                  <source
+                    type="image/webp"
+                    srcset="
+                      images/hero-01-600.webp   600w,
+                      images/hero-01-1200.webp 1200w,
+                      images/hero-01-1366.webp 1366w,
+                      images/hero-01-2048.webp 2048w,
+                      images/hero-01-2732.webp 2732w
+                    "
+                    sizes="(max-width: 767px) 392px, (max-width: 959px) 501px, 546px"
+                  />
+                  <img loading="lazy" src="images/hero-01.jpg" width="1366" height="600" alt="" />
+                </picture>
               </div>
               <div class="blog__article-text-box">
                 <p class="blog__article-title">秋の味覚を楽しむ！新作パン3選</p>
@@ -751,7 +1288,31 @@
               title="焼きたてパンの秘密—こだわりの製法と材料"
             >
               <div class="blog__article-img">
-                <img loading="lazy" src="images/hero-02.jpg" alt="" />
+                <picture>
+                  <source
+                    type="image/avif"
+                    srcset="
+                      images/hero-02-600.avif   600w,
+                      images/hero-02-1200.avif 1200w,
+                      images/hero-02-1366.avif 1366w,
+                      images/hero-02-2048.avif 2048w,
+                      images/hero-02-2732.avif 2732w
+                    "
+                    sizes="(max-width: 767px) 392px, (max-width: 959px) 501px, 546px"
+                  />
+                  <source
+                    type="image/webp"
+                    srcset="
+                      images/hero-02-600.webp   600w,
+                      images/hero-02-1200.webp 1200w,
+                      images/hero-02-1366.webp 1366w,
+                      images/hero-02-2048.webp 2048w,
+                      images/hero-02-2732.webp 2732w
+                    "
+                    sizes="(max-width: 767px) 392px, (max-width: 959px) 501px, 546px"
+                  />
+                  <img loading="lazy" src="images/hero-02.jpg" width="1366" height="600" alt="" />
+                </picture>
               </div>
               <div class="blog__article-text-box">
                 <p class="blog__article-title">焼きたてパンの秘密—こだわりの製法と材料</p>
@@ -764,7 +1325,31 @@
               title="お客様に愛されるパン屋の裏側—スタッフの声"
             >
               <div class="blog__article-img">
-                <img loading="lazy" src="images/hero-03.jpg" alt="" />
+                <picture>
+                  <source
+                    type="image/avif"
+                    srcset="
+                      images/hero-03-600.avif   600w,
+                      images/hero-03-1200.avif 1200w,
+                      images/hero-03-1366.avif 1366w,
+                      images/hero-03-2048.avif 2048w,
+                      images/hero-03-2732.avif 2732w
+                    "
+                    sizes="(max-width: 767px) 392px, (max-width: 959px) 501px, 546px"
+                  />
+                  <source
+                    type="image/webp"
+                    srcset="
+                      images/hero-03-600.webp   600w,
+                      images/hero-03-1200.webp 1200w,
+                      images/hero-03-1366.webp 1366w,
+                      images/hero-03-2048.webp 2048w,
+                      images/hero-03-2732.webp 2732w
+                    "
+                    sizes="(max-width: 767px) 392px, (max-width: 959px) 501px, 546px"
+                  />
+                  <img loading="lazy" src="images/hero-03.jpg" width="1366" height="600" alt="" />
+                </picture>
               </div>
               <div class="blog__article-text-box">
                 <p class="blog__article-title">お客様に愛されるパン屋の裏側—スタッフの声</p>
@@ -779,7 +1364,18 @@
 
         <section id="instagram" class="instagram">
           <div class="section-title-box item appear up">
-            <img loading="lazy" class="section-title-icon item" src="images/bread-04.png" alt="" />
+            <picture class="item">
+              <source type="image/avif" srcset="images/bread-04.avif" />
+              <source type="image/webp" srcset="images/bread-04.webp" />
+              <img
+                loading="lazy"
+                class="section-title-icon"
+                src="images/bread-04.png"
+                width="168"
+                height="169"
+                alt=""
+              />
+            </picture>
             <p class="section-title-sub item">インスタグラム</p>
             <h2 class="section-title textAnimation item">Instagram</h2>
           </div>
@@ -793,50 +1389,282 @@
           <div class="instagram__item-box item appear-slow up">
             <div class="instagram__item item">
               <div class="instagram__item-img">
-                <img loading="lazy" src="images/hero-01.jpg" alt="ごまをのせた丸パン" />
+                <picture>
+                  <source
+                    type="image/avif"
+                    srcset="
+                      images/hero-01-600.avif   600w,
+                      images/hero-01-1200.avif 1200w,
+                      images/hero-01-1366.avif 1366w,
+                      images/hero-01-2048.avif 2048w,
+                      images/hero-01-2732.avif 2732w
+                    "
+                    sizes="(max-width: 500px) 106vw, (max-width: 767px) 467px, (max-width: 959px) 68vw, 450px"
+                  />
+                  <source
+                    type="image/webp"
+                    srcset="
+                      images/hero-01-600.webp   600w,
+                      images/hero-01-1200.webp 1200w,
+                      images/hero-01-1366.webp 1366w,
+                      images/hero-01-2048.webp 2048w,
+                      images/hero-01-2732.webp 2732w
+                    "
+                    sizes="(max-width: 500px) 106vw, (max-width: 767px) 467px, (max-width: 959px) 68vw, 450px"
+                  />
+                  <img
+                    loading="lazy"
+                    src="images/hero-01.jpg"
+                    width="1366"
+                    height="600"
+                    alt="ごまをのせた丸パン"
+                  />
+                </picture>
               </div>
             </div>
             <div class="instagram__item item">
               <div class="instagram__item-img">
-                <img
-                  loading="lazy"
-                  src="images/hero-02.jpg"
-                  alt="ブルーベリーとバターをのせたフレンチトースト"
-                />
+                <picture>
+                  <source
+                    type="image/avif"
+                    srcset="
+                      images/hero-02-600.avif   600w,
+                      images/hero-02-1200.avif 1200w,
+                      images/hero-02-1366.avif 1366w,
+                      images/hero-02-2048.avif 2048w,
+                      images/hero-02-2732.avif 2732w
+                    "
+                    sizes="(max-width: 500px) 106vw, (max-width: 767px) 467px, (max-width: 959px) 68vw, 450px"
+                  />
+                  <source
+                    type="image/webp"
+                    srcset="
+                      images/hero-02-600.webp   600w,
+                      images/hero-02-1200.webp 1200w,
+                      images/hero-02-1366.webp 1366w,
+                      images/hero-02-2048.webp 2048w,
+                      images/hero-02-2732.webp 2732w
+                    "
+                    sizes="(max-width: 500px) 106vw, (max-width: 767px) 467px, (max-width: 959px) 68vw, 450px"
+                  />
+                  <img
+                    loading="lazy"
+                    src="images/hero-02.jpg"
+                    width="1366"
+                    height="600"
+                    alt="ブルーベリーとバターをのせたフレンチトースト"
+                  />
+                </picture>
               </div>
             </div>
             <div class="instagram__item item">
               <div class="instagram__item-img">
-                <img loading="lazy" src="images/hero-03.jpg" alt="焼きたてのクロワッサン" />
+                <picture>
+                  <source
+                    type="image/avif"
+                    srcset="
+                      images/hero-03-600.avif   600w,
+                      images/hero-03-1200.avif 1200w,
+                      images/hero-03-1366.avif 1366w,
+                      images/hero-03-2048.avif 2048w,
+                      images/hero-03-2732.avif 2732w
+                    "
+                    sizes="(max-width: 500px) 106vw, (max-width: 767px) 467px, (max-width: 959px) 68vw, 450px"
+                  />
+                  <source
+                    type="image/webp"
+                    srcset="
+                      images/hero-03-600.webp   600w,
+                      images/hero-03-1200.webp 1200w,
+                      images/hero-03-1366.webp 1366w,
+                      images/hero-03-2048.webp 2048w,
+                      images/hero-03-2732.webp 2732w
+                    "
+                    sizes="(max-width: 500px) 106vw, (max-width: 767px) 467px, (max-width: 959px) 68vw, 450px"
+                  />
+                  <img
+                    loading="lazy"
+                    src="images/hero-03.jpg"
+                    width="1366"
+                    height="600"
+                    alt="焼きたてのクロワッサン"
+                  />
+                </picture>
               </div>
             </div>
             <div class="instagram__item item">
               <div class="instagram__item-img">
-                <img loading="lazy" src="images/hero-04.jpg" alt="ショーケースに並ぶパン" />
+                <picture>
+                  <source
+                    type="image/avif"
+                    srcset="
+                      images/hero-04-600.avif   600w,
+                      images/hero-04-1200.avif 1200w,
+                      images/hero-04-1366.avif 1366w,
+                      images/hero-04-2048.avif 2048w,
+                      images/hero-04-2732.avif 2732w
+                    "
+                    sizes="(max-width: 500px) 106vw, (max-width: 767px) 467px, (max-width: 959px) 68vw, 450px"
+                  />
+                  <source
+                    type="image/webp"
+                    srcset="
+                      images/hero-04-600.webp   600w,
+                      images/hero-04-1200.webp 1200w,
+                      images/hero-04-1366.webp 1366w,
+                      images/hero-04-2048.webp 2048w,
+                      images/hero-04-2732.webp 2732w
+                    "
+                    sizes="(max-width: 500px) 106vw, (max-width: 767px) 467px, (max-width: 959px) 68vw, 450px"
+                  />
+                  <img
+                    loading="lazy"
+                    src="images/hero-04.jpg"
+                    width="1366"
+                    height="600"
+                    alt="ショーケースに並ぶパン"
+                  />
+                </picture>
               </div>
             </div>
             <div class="instagram__item item">
               <div class="instagram__item-img">
-                <img
-                  loading="lazy"
-                  src="images/hero-02.jpg"
-                  alt="ブルーベリーとバターをのせたフレンチトースト"
-                />
+                <picture>
+                  <source
+                    type="image/avif"
+                    srcset="
+                      images/hero-02-600.avif   600w,
+                      images/hero-02-1200.avif 1200w,
+                      images/hero-02-1366.avif 1366w,
+                      images/hero-02-2048.avif 2048w,
+                      images/hero-02-2732.avif 2732w
+                    "
+                    sizes="(max-width: 500px) 106vw, (max-width: 767px) 467px, (max-width: 959px) 68vw, 450px"
+                  />
+                  <source
+                    type="image/webp"
+                    srcset="
+                      images/hero-02-600.webp   600w,
+                      images/hero-02-1200.webp 1200w,
+                      images/hero-02-1366.webp 1366w,
+                      images/hero-02-2048.webp 2048w,
+                      images/hero-02-2732.webp 2732w
+                    "
+                    sizes="(max-width: 500px) 106vw, (max-width: 767px) 467px, (max-width: 959px) 68vw, 450px"
+                  />
+                  <img
+                    loading="lazy"
+                    src="images/hero-02.jpg"
+                    width="1366"
+                    height="600"
+                    alt="ブルーベリーとバターをのせたフレンチトースト"
+                  />
+                </picture>
               </div>
             </div>
             <div class="instagram__item item">
               <div class="instagram__item-img">
-                <img loading="lazy" src="images/hero-03.jpg" alt="焼きたてのクロワッサン" />
+                <picture>
+                  <source
+                    type="image/avif"
+                    srcset="
+                      images/hero-03-600.avif   600w,
+                      images/hero-03-1200.avif 1200w,
+                      images/hero-03-1366.avif 1366w,
+                      images/hero-03-2048.avif 2048w,
+                      images/hero-03-2732.avif 2732w
+                    "
+                    sizes="(max-width: 500px) 106vw, (max-width: 767px) 467px, (max-width: 959px) 68vw, 450px"
+                  />
+                  <source
+                    type="image/webp"
+                    srcset="
+                      images/hero-03-600.webp   600w,
+                      images/hero-03-1200.webp 1200w,
+                      images/hero-03-1366.webp 1366w,
+                      images/hero-03-2048.webp 2048w,
+                      images/hero-03-2732.webp 2732w
+                    "
+                    sizes="(max-width: 500px) 106vw, (max-width: 767px) 467px, (max-width: 959px) 68vw, 450px"
+                  />
+                  <img
+                    loading="lazy"
+                    src="images/hero-03.jpg"
+                    width="1366"
+                    height="600"
+                    alt="焼きたてのクロワッサン"
+                  />
+                </picture>
               </div>
             </div>
             <div class="instagram__item item">
               <div class="instagram__item-img">
-                <img loading="lazy" src="images/hero-04.jpg" alt="ショーケースに並ぶパン" />
+                <picture>
+                  <source
+                    type="image/avif"
+                    srcset="
+                      images/hero-04-600.avif   600w,
+                      images/hero-04-1200.avif 1200w,
+                      images/hero-04-1366.avif 1366w,
+                      images/hero-04-2048.avif 2048w,
+                      images/hero-04-2732.avif 2732w
+                    "
+                    sizes="(max-width: 500px) 106vw, (max-width: 767px) 467px, (max-width: 959px) 68vw, 450px"
+                  />
+                  <source
+                    type="image/webp"
+                    srcset="
+                      images/hero-04-600.webp   600w,
+                      images/hero-04-1200.webp 1200w,
+                      images/hero-04-1366.webp 1366w,
+                      images/hero-04-2048.webp 2048w,
+                      images/hero-04-2732.webp 2732w
+                    "
+                    sizes="(max-width: 500px) 106vw, (max-width: 767px) 467px, (max-width: 959px) 68vw, 450px"
+                  />
+                  <img
+                    loading="lazy"
+                    src="images/hero-04.jpg"
+                    width="1366"
+                    height="600"
+                    alt="ショーケースに並ぶパン"
+                  />
+                </picture>
               </div>
             </div>
             <div class="instagram__item item">
               <div class="instagram__item-img">
-                <img loading="lazy" src="images/hero-01.jpg" alt="ごまをのせた丸パン" />
+                <picture>
+                  <source
+                    type="image/avif"
+                    srcset="
+                      images/hero-01-600.avif   600w,
+                      images/hero-01-1200.avif 1200w,
+                      images/hero-01-1366.avif 1366w,
+                      images/hero-01-2048.avif 2048w,
+                      images/hero-01-2732.avif 2732w
+                    "
+                    sizes="(max-width: 500px) 106vw, (max-width: 767px) 467px, (max-width: 959px) 68vw, 450px"
+                  />
+                  <source
+                    type="image/webp"
+                    srcset="
+                      images/hero-01-600.webp   600w,
+                      images/hero-01-1200.webp 1200w,
+                      images/hero-01-1366.webp 1366w,
+                      images/hero-01-2048.webp 2048w,
+                      images/hero-01-2732.webp 2732w
+                    "
+                    sizes="(max-width: 500px) 106vw, (max-width: 767px) 467px, (max-width: 959px) 68vw, 450px"
+                  />
+                  <img
+                    loading="lazy"
+                    src="images/hero-01.jpg"
+                    width="1366"
+                    height="600"
+                    alt="ごまをのせた丸パン"
+                  />
+                </picture>
               </div>
             </div>
           </div>
@@ -850,17 +1678,33 @@
         <section id="access" class="access">
           <div class="access__wrap">
             <div class="section-title-box appear up">
-              <img
-                loading="lazy"
-                class="section-title-icon item"
-                src="images/bread-05.png"
-                alt=""
-              />
+              <picture class="item">
+                <source type="image/avif" srcset="images/bread-05.avif" />
+                <source type="image/webp" srcset="images/bread-05.webp" />
+                <img
+                  loading="lazy"
+                  class="section-title-icon"
+                  src="images/bread-05.png"
+                  width="174"
+                  height="160"
+                  alt=""
+                />
+              </picture>
               <p class="section-title-sub item">アクセス</p>
               <h2 class="section-title textAnimation item">Access</h2>
             </div>
             <div class="access__img-box appear up">
-              <img class="item" loading="lazy" src="images/access.jpg" alt="店舗の外観" />
+              <picture class="item">
+                <source type="image/avif" srcset="images/access.avif" />
+                <source type="image/webp" srcset="images/access.webp" />
+                <img
+                  loading="lazy"
+                  src="images/access.jpg"
+                  width="480"
+                  height="335"
+                  alt="店舗の外観"
+                />
+              </picture>
             </div>
             <div class="access__flex-box appear up">
               <div class="access__info-box item">
@@ -1048,7 +1892,13 @@
                   rel="noopener noreferrer"
                   title="Instagram"
                 >
-                  <img loading="lazy" src="images/icon-instagram.svg" alt="Instagram" />
+                  <img
+                    loading="lazy"
+                    src="images/icon-instagram.svg"
+                    width="31"
+                    height="31"
+                    alt="Instagram"
+                  />
                 </a>
               </li>
               <li class="item">
@@ -1058,7 +1908,13 @@
                   rel="noopener noreferrer"
                   title="Facebook"
                 >
-                  <img loading="lazy" src="images/icon-facebook.svg" alt="Facebook" />
+                  <img
+                    loading="lazy"
+                    src="images/icon-facebook.svg"
+                    width="28"
+                    height="28"
+                    alt="Facebook"
+                  />
                 </a>
               </li>
               <li class="item">
@@ -1068,7 +1924,7 @@
                   rel="noopener noreferrer"
                   title="X (formerly Twitter)"
                 >
-                  <img loading="lazy" src="images/icon-x.svg" alt="X" />
+                  <img loading="lazy" src="images/icon-x.svg" width="29" height="28" alt="X" />
                 </a>
               </li>
             </ul>

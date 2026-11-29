@@ -27,6 +27,9 @@ a {
 }
 img {
   display: inline-block;
+  // HTML の width / height 属性は縦横比を伝えるためのもの(読み込み中の表示のずれを防ぐ)。
+  // 高さは属性の値ではなく、幅と縦横比から決める
+  height: auto;
 }
 ul {
   padding-left: 0;
@@ -140,6 +143,8 @@ h3 {
     font-size: 2.4rem;
   }
   &-icon {
+    // 高さだけを決めているので、幅は width 属性の値ではなく縦横比から決める
+    width: auto;
     height: $icon-title-h;
     margin-bottom: 2.4rem;
     @include mq(sm) {

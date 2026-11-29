@@ -96,6 +96,15 @@
 - 確かめる: `python tools/fonts.py check`(和文に足りない文字がないか、Lato が元の ttf と同じか。使っている文字の一覧は `python tools/fonts.py chars`)
 - 元の ttf は git の管理から外しています。`fonts-src/` に置けばそれを使い、なければスクリプトが git の履歴から取り出します
 
+### 画像の WebP / AVIF
+
+- `images/` の `.webp` と `.avif` は、元の jpg / png から作ったものです(元の jpg / png は、WebP / AVIF を読めないブラウザ向けに残しています)
+- 写真は表示の大きさに合わせた幅の版も作り、`srcset` の `w` と `sizes` で出し分けています
+- 画質: WebP は quality 80、AVIF は quality 70(元の画像と並べて見比べて決めた値)
+- 必要なもの: Python 3 と `pip install pillow==11.3.0`
+- 作り直す: `python tools/images.py build`(作るファイルの一覧は `python tools/images.py list`)
+- 幅を足したり変えたりしたら、`tools/images.py` と `index.html` の `srcset` の両方を直してください
+
 ### 評価ポイントの目安
 
 - マークアップ: セマンティクス/アクセシビリティ属性/読み上げ考慮

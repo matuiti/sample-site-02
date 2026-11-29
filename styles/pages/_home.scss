@@ -223,6 +223,8 @@
 
       & img {
         @include mq(sm) {
+          // 高さだけを決めているので、幅は width 属性の値ではなく縦横比から決める
+          width: auto;
           height: 2rem;
         }
       }
@@ -341,6 +343,12 @@ main {
   &__bg-img {
     width: 50%;
     background-image: url(../../images/about-01.jpg);
+    // AVIF / WebP を読めるブラウザにはそちらを使う(image-set に対応していないブラウザは上の jpg)
+    background-image: image-set(
+      url(../../images/about-01.avif) type("image/avif"),
+      url(../../images/about-01.webp) type("image/webp"),
+      url(../../images/about-01.jpg) type("image/jpeg")
+    );
     background-repeat: no-repeat;
     background-size: cover;
     position: relative;
