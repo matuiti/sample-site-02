@@ -75,6 +75,7 @@
 ### 開発メモ
 
 - SCSS はコンパイル済みの `style.css` を同梱。必要に応じて任意の SASS ツールで再ビルドしてください
+- SCSS のコンパイル(Dart Sass 1.83.4、expanded 形式、.map あり): `npx sass@1.83.4 --style=expanded styles/style.scss:styles/style.css styles/loader.scss:styles/loader.css`
 - ベンダーライブラリはすべて同梱（CDN 依存なし）
 
 ### コード整形
