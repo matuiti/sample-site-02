@@ -4,8 +4,8 @@ class MobileMenu {
         this.DOM.btn = document.querySelector('.mobile-menu__btn');
         this.DOM.links = document.querySelectorAll('.mobile-menu__link');
         this.DOM.container = document.querySelector('#global-container');
-        this.eventType = this.#getEventType();
         this.isTouchCapable = 'ontouchstart' in window;
+        this.eventType = this.#getEventType();
         this.#addEvent();
     }
 
