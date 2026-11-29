@@ -815,7 +815,7 @@ h3::before {
   color: blue; /* 土曜日の列の色 */
 }
 .calendar #calendar-body .sunday {
-  color: red; /* 日曜日の列の色 */
+  color: #e50000; /* 日曜日の列の色 */
 }
 .calendar #calendar-body .grayed-out {
   color: #d3d3d3; /* グレーアウトされた日付 */
