@@ -84,6 +84,15 @@
 - 整形: `npx prettier@3.10.1 --write .`
 - 確認だけ: `npx prettier@3.10.1 --check .`
 
+### Web フォントのサブセット
+
+- `fonts/*.woff2` は、サイトで使う文字だけに絞ったサブセットです。本文・JS の文字列・CSS の `content` を変えたら作り直してください
+- 和文(Noto Sans JP / Noto Serif JP)は「使っている文字 + ひらがな・カタカナ全部 + 全角の記号 + ASCII」、Lato は「Basic Latin + Latin-1 + 使っている文字のうち元の Lato にあるもの」を入れています
+- 必要なもの: Python 3 と `pip install fonttools==4.56.0 brotli==1.1.0`
+- 作り直す: `python tools/fonts.py build`
+- 足りない文字がないか確かめる: `python tools/fonts.py check`(使っている文字の一覧は `python tools/fonts.py chars`)
+- 元の ttf は git の管理から外しています。`fonts-src/` に置けばそれを使い、なければスクリプトが git の履歴から取り出します
+
 ### 評価ポイントの目安
 
 - マークアップ: セマンティクス/アクセシビリティ属性/読み上げ考慮

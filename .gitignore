@@ -3,3 +3,5 @@
 # /styles/parts/
 # style.css.map
 # style.scss
+# サブセット化の元にする ttf(tools/fonts.py が git の履歴から取り出す)
+/fonts-src/
