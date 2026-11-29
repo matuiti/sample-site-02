@@ -223,6 +223,8 @@
 
       & img {
         @include mq(sm) {
+          // 高さだけを決めているので、幅は width 属性の値ではなく縦横比から決める
+          width: auto;
           height: 2rem;
         }
       }

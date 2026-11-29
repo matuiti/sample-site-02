@@ -579,6 +579,7 @@ a {
 
 img {
   display: inline-block;
+  height: auto;
 }
 
 ul {
@@ -709,6 +710,7 @@ h3::before {
   }
 }
 .section-title-icon {
+  width: auto;
   height: 40px;
   margin-bottom: 2.4rem;
 }
@@ -1072,6 +1074,7 @@ h3::before {
 }
 @media screen and (max-width: 767px) {
   .footer__sns a img {
+    width: auto;
     height: 2rem;
   }
 }
