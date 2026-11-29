@@ -710,7 +710,7 @@ h3::before {
   }
 }
 .section-title-sub {
-  color: gray;
+  color: #6e6e6e;
   font-size: 1.4rem;
   line-height: 1;
   letter-spacing: 0.1em;
