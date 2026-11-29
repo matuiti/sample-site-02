@@ -234,8 +234,9 @@
     <link
       rel="preload"
       as="image"
-      href="images/hero-01-sp-767.avif"
-      imagesrcset="images/hero-01-sp-767.avif, images/hero-01-sp-1534.avif 2x"
+      href="images/hero-01-sp-1080.avif"
+      imagesrcset="images/hero-01-sp-767.avif 767w, images/hero-01-sp-1080.avif 1080w, images/hero-01-sp-1534.avif 1534w"
+      imagesizes="calc(max(100vw, (100vh - 80px) * 0.5623) * 1.2)"
       type="image/avif"
       media="(max-width: 767px)"
       fetchpriority="high"
@@ -243,8 +244,9 @@
     <link
       rel="preload"
       as="image"
-      href="images/hero-01-2732.avif"
-      imagesrcset="images/hero-01-2732.avif 2x"
+      href="images/hero-01-2048.avif"
+      imagesrcset="images/hero-01-600.avif 600w, images/hero-01-1200.avif 1200w, images/hero-01-1366.avif 1366w, images/hero-01-2048.avif 2048w, images/hero-01-2732.avif 2732w"
+      imagesizes="(max-width: 959px) calc(max(100vw, (100vh - 80px) * 2.277) * 1.2), calc(max(min(100vw, 1200px), (100vh - 110px) * 2.277) * 1.2)"
       type="image/avif"
       media="(min-width: 768px)"
       fetchpriority="high"
@@ -459,61 +461,163 @@
               <picture>
                 <source
                   type="image/avif"
-                  srcset="images/hero-01-sp-767.avif, images/hero-01-sp-1534.avif 2x"
+                  srcset="
+                    images/hero-01-sp-767.avif   767w,
+                    images/hero-01-sp-1080.avif 1080w,
+                    images/hero-01-sp-1534.avif 1534w
+                  "
+                  sizes="calc(max(100vw, (100vh - 80px) * 0.5623) * 1.2)"
                   media="(max-width: 767px)"
                 />
                 <source
                   type="image/webp"
-                  srcset="images/hero-01-sp-767.webp, images/hero-01-sp-1534.webp 2x"
+                  srcset="
+                    images/hero-01-sp-767.webp   767w,
+                    images/hero-01-sp-1080.webp 1080w,
+                    images/hero-01-sp-1534.webp 1534w
+                  "
+                  sizes="calc(max(100vw, (100vh - 80px) * 0.5623) * 1.2)"
                   media="(max-width: 767px)"
                 />
                 <source
-                  srcset="images/hero-01-sp.jpg, images/hero-01-sp@2x.jpg 2x"
+                  srcset="images/hero-01-sp.jpg 767w, images/hero-01-sp@2x.jpg 1534w"
+                  sizes="calc(max(100vw, (100vh - 80px) * 0.5623) * 1.2)"
                   media="(max-width: 767px)"
                 />
-                <source type="image/avif" srcset="images/hero-01-2732.avif 2x" />
-                <source type="image/webp" srcset="images/hero-01-2732.webp 2x" />
-                <source srcset="images/hero-01@2x.jpg 2x" />
+                <source
+                  type="image/avif"
+                  srcset="
+                    images/hero-01-600.avif   600w,
+                    images/hero-01-1200.avif 1200w,
+                    images/hero-01-1366.avif 1366w,
+                    images/hero-01-2048.avif 2048w,
+                    images/hero-01-2732.avif 2732w
+                  "
+                  sizes="(max-width: 959px) calc(max(100vw, (100vh - 80px) * 2.277) * 1.2), calc(max(min(100vw, 1200px), (100vh - 110px) * 2.277) * 1.2)"
+                />
+                <source
+                  type="image/webp"
+                  srcset="
+                    images/hero-01-600.webp   600w,
+                    images/hero-01-1200.webp 1200w,
+                    images/hero-01-1366.webp 1366w,
+                    images/hero-01-2048.webp 2048w,
+                    images/hero-01-2732.webp 2732w
+                  "
+                  sizes="(max-width: 959px) calc(max(100vw, (100vh - 80px) * 2.277) * 1.2), calc(max(min(100vw, 1200px), (100vh - 110px) * 2.277) * 1.2)"
+                />
+                <source
+                  srcset="images/hero-01.jpg 1366w, images/hero-01@2x.jpg 2732w"
+                  sizes="(max-width: 959px) calc(max(100vw, (100vh - 80px) * 2.277) * 1.2), calc(max(min(100vw, 1200px), (100vh - 110px) * 2.277) * 1.2)"
+                />
                 <img src="images/hero-01.jpg" alt="" />
               </picture>
               <picture>
                 <source
                   type="image/avif"
-                  srcset="images/hero-01-sp-767.avif, images/hero-01-sp-1534.avif 2x"
+                  srcset="
+                    images/hero-01-sp-767.avif   767w,
+                    images/hero-01-sp-1080.avif 1080w,
+                    images/hero-01-sp-1534.avif 1534w
+                  "
+                  sizes="calc(max(100vw, (100vh - 80px) * 0.5623) * 1.2)"
                   media="(max-width: 767px)"
                 />
                 <source
                   type="image/webp"
-                  srcset="images/hero-01-sp-767.webp, images/hero-01-sp-1534.webp 2x"
+                  srcset="
+                    images/hero-01-sp-767.webp   767w,
+                    images/hero-01-sp-1080.webp 1080w,
+                    images/hero-01-sp-1534.webp 1534w
+                  "
+                  sizes="calc(max(100vw, (100vh - 80px) * 0.5623) * 1.2)"
                   media="(max-width: 767px)"
                 />
                 <source
-                  srcset="images/hero-01-sp.jpg, images/hero-01-sp@2x.jpg 2x"
+                  srcset="images/hero-01-sp.jpg 767w, images/hero-01-sp@2x.jpg 1534w"
+                  sizes="calc(max(100vw, (100vh - 80px) * 0.5623) * 1.2)"
                   media="(max-width: 767px)"
                 />
-                <source type="image/avif" srcset="images/hero-01-2732.avif 2x" />
-                <source type="image/webp" srcset="images/hero-01-2732.webp 2x" />
-                <source srcset="images/hero-01@2x.jpg 2x" />
+                <source
+                  type="image/avif"
+                  srcset="
+                    images/hero-01-600.avif   600w,
+                    images/hero-01-1200.avif 1200w,
+                    images/hero-01-1366.avif 1366w,
+                    images/hero-01-2048.avif 2048w,
+                    images/hero-01-2732.avif 2732w
+                  "
+                  sizes="(max-width: 959px) calc(max(100vw, (100vh - 80px) * 2.277) * 1.2), calc(max(min(100vw, 1200px), (100vh - 110px) * 2.277) * 1.2)"
+                />
+                <source
+                  type="image/webp"
+                  srcset="
+                    images/hero-01-600.webp   600w,
+                    images/hero-01-1200.webp 1200w,
+                    images/hero-01-1366.webp 1366w,
+                    images/hero-01-2048.webp 2048w,
+                    images/hero-01-2732.webp 2732w
+                  "
+                  sizes="(max-width: 959px) calc(max(100vw, (100vh - 80px) * 2.277) * 1.2), calc(max(min(100vw, 1200px), (100vh - 110px) * 2.277) * 1.2)"
+                />
+                <source
+                  srcset="images/hero-01.jpg 1366w, images/hero-01@2x.jpg 2732w"
+                  sizes="(max-width: 959px) calc(max(100vw, (100vh - 80px) * 2.277) * 1.2), calc(max(min(100vw, 1200px), (100vh - 110px) * 2.277) * 1.2)"
+                />
                 <img src="images/hero-01.jpg" alt="ごまをのせた丸パン" fetchpriority="high" />
               </picture>
               <picture>
                 <source
                   type="image/avif"
-                  srcset="images/hero-02-sp-767.avif, images/hero-02-sp-1534.avif 2x"
+                  srcset="
+                    images/hero-02-sp-767.avif   767w,
+                    images/hero-02-sp-1080.avif 1080w,
+                    images/hero-02-sp-1534.avif 1534w
+                  "
+                  sizes="calc(max(100vw, (100vh - 80px) * 0.5623) * 1.2)"
                   media="(max-width: 767px)"
                 />
                 <source
                   type="image/webp"
-                  srcset="images/hero-02-sp-767.webp, images/hero-02-sp-1534.webp 2x"
+                  srcset="
+                    images/hero-02-sp-767.webp   767w,
+                    images/hero-02-sp-1080.webp 1080w,
+                    images/hero-02-sp-1534.webp 1534w
+                  "
+                  sizes="calc(max(100vw, (100vh - 80px) * 0.5623) * 1.2)"
                   media="(max-width: 767px)"
                 />
                 <source
-                  srcset="images/hero-02-sp.jpg, images/hero-02-sp@2x.jpg 2x"
+                  srcset="images/hero-02-sp.jpg 767w, images/hero-02-sp@2x.jpg 1534w"
+                  sizes="calc(max(100vw, (100vh - 80px) * 0.5623) * 1.2)"
                   media="(max-width: 767px)"
                 />
-                <source type="image/avif" srcset="images/hero-02-2732.avif 2x" />
-                <source type="image/webp" srcset="images/hero-02-2732.webp 2x" />
-                <source srcset="images/hero-02@2x.jpg 2x" />
+                <source
+                  type="image/avif"
+                  srcset="
+                    images/hero-02-600.avif   600w,
+                    images/hero-02-1200.avif 1200w,
+                    images/hero-02-1366.avif 1366w,
+                    images/hero-02-2048.avif 2048w,
+                    images/hero-02-2732.avif 2732w
+                  "
+                  sizes="(max-width: 959px) calc(max(100vw, (100vh - 80px) * 2.277) * 1.2), calc(max(min(100vw, 1200px), (100vh - 110px) * 2.277) * 1.2)"
+                />
+                <source
+                  type="image/webp"
+                  srcset="
+                    images/hero-02-600.webp   600w,
+                    images/hero-02-1200.webp 1200w,
+                    images/hero-02-1366.webp 1366w,
+                    images/hero-02-2048.webp 2048w,
+                    images/hero-02-2732.webp 2732w
+                  "
+                  sizes="(max-width: 959px) calc(max(100vw, (100vh - 80px) * 2.277) * 1.2), calc(max(min(100vw, 1200px), (100vh - 110px) * 2.277) * 1.2)"
+                />
+                <source
+                  srcset="images/hero-02.jpg 1366w, images/hero-02@2x.jpg 2732w"
+                  sizes="(max-width: 959px) calc(max(100vw, (100vh - 80px) * 2.277) * 1.2), calc(max(min(100vw, 1200px), (100vh - 110px) * 2.277) * 1.2)"
+                />
                 <img
                   loading="lazy"
                   src="images/hero-02.jpg"
@@ -523,41 +627,109 @@
               <picture>
                 <source
                   type="image/avif"
-                  srcset="images/hero-03-sp-767.avif, images/hero-03-sp-1534.avif 2x"
+                  srcset="
+                    images/hero-03-sp-767.avif   767w,
+                    images/hero-03-sp-1080.avif 1080w,
+                    images/hero-03-sp-1534.avif 1534w
+                  "
+                  sizes="calc(max(100vw, (100vh - 80px) * 0.5623) * 1.2)"
                   media="(max-width: 767px)"
                 />
                 <source
                   type="image/webp"
-                  srcset="images/hero-03-sp-767.webp, images/hero-03-sp-1534.webp 2x"
+                  srcset="
+                    images/hero-03-sp-767.webp   767w,
+                    images/hero-03-sp-1080.webp 1080w,
+                    images/hero-03-sp-1534.webp 1534w
+                  "
+                  sizes="calc(max(100vw, (100vh - 80px) * 0.5623) * 1.2)"
                   media="(max-width: 767px)"
                 />
                 <source
-                  srcset="images/hero-03-sp.jpg, images/hero-03-sp@2x.jpg 2x"
+                  srcset="images/hero-03-sp.jpg 767w, images/hero-03-sp@2x.jpg 1534w"
+                  sizes="calc(max(100vw, (100vh - 80px) * 0.5623) * 1.2)"
                   media="(max-width: 767px)"
                 />
-                <source type="image/avif" srcset="images/hero-03-2732.avif 2x" />
-                <source type="image/webp" srcset="images/hero-03-2732.webp 2x" />
-                <source srcset="images/hero-03@2x.jpg 2x" />
+                <source
+                  type="image/avif"
+                  srcset="
+                    images/hero-03-600.avif   600w,
+                    images/hero-03-1200.avif 1200w,
+                    images/hero-03-1366.avif 1366w,
+                    images/hero-03-2048.avif 2048w,
+                    images/hero-03-2732.avif 2732w
+                  "
+                  sizes="(max-width: 959px) calc(max(100vw, (100vh - 80px) * 2.277) * 1.2), calc(max(min(100vw, 1200px), (100vh - 110px) * 2.277) * 1.2)"
+                />
+                <source
+                  type="image/webp"
+                  srcset="
+                    images/hero-03-600.webp   600w,
+                    images/hero-03-1200.webp 1200w,
+                    images/hero-03-1366.webp 1366w,
+                    images/hero-03-2048.webp 2048w,
+                    images/hero-03-2732.webp 2732w
+                  "
+                  sizes="(max-width: 959px) calc(max(100vw, (100vh - 80px) * 2.277) * 1.2), calc(max(min(100vw, 1200px), (100vh - 110px) * 2.277) * 1.2)"
+                />
+                <source
+                  srcset="images/hero-03.jpg 1366w, images/hero-03@2x.jpg 2732w"
+                  sizes="(max-width: 959px) calc(max(100vw, (100vh - 80px) * 2.277) * 1.2), calc(max(min(100vw, 1200px), (100vh - 110px) * 2.277) * 1.2)"
+                />
                 <img loading="lazy" src="images/hero-03.jpg" alt="焼きたてのクロワッサン" />
               </picture>
               <picture>
                 <source
                   type="image/avif"
-                  srcset="images/hero-04-sp-767.avif, images/hero-04-sp-1534.avif 2x"
+                  srcset="
+                    images/hero-04-sp-767.avif   767w,
+                    images/hero-04-sp-1080.avif 1080w,
+                    images/hero-04-sp-1534.avif 1534w
+                  "
+                  sizes="calc(max(100vw, (100vh - 80px) * 0.5623) * 1.2)"
                   media="(max-width: 767px)"
                 />
                 <source
                   type="image/webp"
-                  srcset="images/hero-04-sp-767.webp, images/hero-04-sp-1534.webp 2x"
+                  srcset="
+                    images/hero-04-sp-767.webp   767w,
+                    images/hero-04-sp-1080.webp 1080w,
+                    images/hero-04-sp-1534.webp 1534w
+                  "
+                  sizes="calc(max(100vw, (100vh - 80px) * 0.5623) * 1.2)"
                   media="(max-width: 767px)"
                 />
                 <source
-                  srcset="images/hero-04-sp.jpg, images/hero-04-sp@2x.jpg 2x"
+                  srcset="images/hero-04-sp.jpg 767w, images/hero-04-sp@2x.jpg 1534w"
+                  sizes="calc(max(100vw, (100vh - 80px) * 0.5623) * 1.2)"
                   media="(max-width: 767px)"
                 />
-                <source type="image/avif" srcset="images/hero-04-2732.avif 2x" />
-                <source type="image/webp" srcset="images/hero-04-2732.webp 2x" />
-                <source srcset="images/hero-04@2x.jpg 2x" />
+                <source
+                  type="image/avif"
+                  srcset="
+                    images/hero-04-600.avif   600w,
+                    images/hero-04-1200.avif 1200w,
+                    images/hero-04-1366.avif 1366w,
+                    images/hero-04-2048.avif 2048w,
+                    images/hero-04-2732.avif 2732w
+                  "
+                  sizes="(max-width: 959px) calc(max(100vw, (100vh - 80px) * 2.277) * 1.2), calc(max(min(100vw, 1200px), (100vh - 110px) * 2.277) * 1.2)"
+                />
+                <source
+                  type="image/webp"
+                  srcset="
+                    images/hero-04-600.webp   600w,
+                    images/hero-04-1200.webp 1200w,
+                    images/hero-04-1366.webp 1366w,
+                    images/hero-04-2048.webp 2048w,
+                    images/hero-04-2732.webp 2732w
+                  "
+                  sizes="(max-width: 959px) calc(max(100vw, (100vh - 80px) * 2.277) * 1.2), calc(max(min(100vw, 1200px), (100vh - 110px) * 2.277) * 1.2)"
+                />
+                <source
+                  srcset="images/hero-04.jpg 1366w, images/hero-04@2x.jpg 2732w"
+                  sizes="(max-width: 959px) calc(max(100vw, (100vh - 80px) * 2.277) * 1.2), calc(max(min(100vw, 1200px), (100vh - 110px) * 2.277) * 1.2)"
+                />
                 <img loading="lazy" src="images/hero-04.jpg" alt="ショーケースに並ぶパン" />
               </picture>
             </div>
@@ -846,9 +1018,32 @@
             <div class="about__boxs">
               <div class="about__box about__box--01 appear-slow">
                 <picture class="about__img about__img--01 item left">
-                  <source type="image/avif" srcset="images/hero-04-2732.avif 2x" />
-                  <source type="image/webp" srcset="images/hero-04-2732.webp 2x" />
-                  <source srcset="images/hero-04@2x.jpg 2x" />
+                  <source
+                    type="image/avif"
+                    srcset="
+                      images/hero-04-600.avif   600w,
+                      images/hero-04-1200.avif 1200w,
+                      images/hero-04-1366.avif 1366w,
+                      images/hero-04-2048.avif 2048w,
+                      images/hero-04-2732.avif 2732w
+                    "
+                    sizes="(max-width: 767px) 134vw, (max-width: 959px) 535px, 600px"
+                  />
+                  <source
+                    type="image/webp"
+                    srcset="
+                      images/hero-04-600.webp   600w,
+                      images/hero-04-1200.webp 1200w,
+                      images/hero-04-1366.webp 1366w,
+                      images/hero-04-2048.webp 2048w,
+                      images/hero-04-2732.webp 2732w
+                    "
+                    sizes="(max-width: 767px) 134vw, (max-width: 959px) 535px, 600px"
+                  />
+                  <source
+                    srcset="images/hero-04.jpg 1366w, images/hero-04@2x.jpg 2732w"
+                    sizes="(max-width: 767px) 134vw, (max-width: 959px) 535px, 600px"
+                  />
                   <img loading="lazy" src="images/hero-04.jpg" alt="ショーケースに並ぶパン" />
                 </picture>
                 <div class="about__text-box appear-slow item up">
@@ -868,9 +1063,32 @@
               </div>
               <div class="about__box about__box--02 appear-slow">
                 <picture class="about__img about__img--02 item right">
-                  <source type="image/avif" srcset="images/hero-02-2732.avif 2x" />
-                  <source type="image/webp" srcset="images/hero-02-2732.webp 2x" />
-                  <source srcset="images/hero-02@2x.jpg 2x" />
+                  <source
+                    type="image/avif"
+                    srcset="
+                      images/hero-02-600.avif   600w,
+                      images/hero-02-1200.avif 1200w,
+                      images/hero-02-1366.avif 1366w,
+                      images/hero-02-2048.avif 2048w,
+                      images/hero-02-2732.avif 2732w
+                    "
+                    sizes="(max-width: 767px) 134vw, (max-width: 959px) 535px, 600px"
+                  />
+                  <source
+                    type="image/webp"
+                    srcset="
+                      images/hero-02-600.webp   600w,
+                      images/hero-02-1200.webp 1200w,
+                      images/hero-02-1366.webp 1366w,
+                      images/hero-02-2048.webp 2048w,
+                      images/hero-02-2732.webp 2732w
+                    "
+                    sizes="(max-width: 767px) 134vw, (max-width: 959px) 535px, 600px"
+                  />
+                  <source
+                    srcset="images/hero-02.jpg 1366w, images/hero-02@2x.jpg 2732w"
+                    sizes="(max-width: 767px) 134vw, (max-width: 959px) 535px, 600px"
+                  />
                   <img
                     loading="lazy"
                     src="images/hero-02.jpg"
@@ -925,8 +1143,28 @@
             <a href="#blog" class="blog__article item" title="秋の味覚を楽しむ！新作パン3選">
               <div class="blog__article-img">
                 <picture>
-                  <source type="image/avif" srcset="images/hero-01-1366.avif" />
-                  <source type="image/webp" srcset="images/hero-01-1366.webp" />
+                  <source
+                    type="image/avif"
+                    srcset="
+                      images/hero-01-600.avif   600w,
+                      images/hero-01-1200.avif 1200w,
+                      images/hero-01-1366.avif 1366w,
+                      images/hero-01-2048.avif 2048w,
+                      images/hero-01-2732.avif 2732w
+                    "
+                    sizes="(max-width: 767px) 392px, (max-width: 959px) 501px, 546px"
+                  />
+                  <source
+                    type="image/webp"
+                    srcset="
+                      images/hero-01-600.webp   600w,
+                      images/hero-01-1200.webp 1200w,
+                      images/hero-01-1366.webp 1366w,
+                      images/hero-01-2048.webp 2048w,
+                      images/hero-01-2732.webp 2732w
+                    "
+                    sizes="(max-width: 767px) 392px, (max-width: 959px) 501px, 546px"
+                  />
                   <img loading="lazy" src="images/hero-01.jpg" alt="" />
                 </picture>
               </div>
@@ -942,8 +1180,28 @@
             >
               <div class="blog__article-img">
                 <picture>
-                  <source type="image/avif" srcset="images/hero-02-1366.avif" />
-                  <source type="image/webp" srcset="images/hero-02-1366.webp" />
+                  <source
+                    type="image/avif"
+                    srcset="
+                      images/hero-02-600.avif   600w,
+                      images/hero-02-1200.avif 1200w,
+                      images/hero-02-1366.avif 1366w,
+                      images/hero-02-2048.avif 2048w,
+                      images/hero-02-2732.avif 2732w
+                    "
+                    sizes="(max-width: 767px) 392px, (max-width: 959px) 501px, 546px"
+                  />
+                  <source
+                    type="image/webp"
+                    srcset="
+                      images/hero-02-600.webp   600w,
+                      images/hero-02-1200.webp 1200w,
+                      images/hero-02-1366.webp 1366w,
+                      images/hero-02-2048.webp 2048w,
+                      images/hero-02-2732.webp 2732w
+                    "
+                    sizes="(max-width: 767px) 392px, (max-width: 959px) 501px, 546px"
+                  />
                   <img loading="lazy" src="images/hero-02.jpg" alt="" />
                 </picture>
               </div>
@@ -959,8 +1217,28 @@
             >
               <div class="blog__article-img">
                 <picture>
-                  <source type="image/avif" srcset="images/hero-03-1366.avif" />
-                  <source type="image/webp" srcset="images/hero-03-1366.webp" />
+                  <source
+                    type="image/avif"
+                    srcset="
+                      images/hero-03-600.avif   600w,
+                      images/hero-03-1200.avif 1200w,
+                      images/hero-03-1366.avif 1366w,
+                      images/hero-03-2048.avif 2048w,
+                      images/hero-03-2732.avif 2732w
+                    "
+                    sizes="(max-width: 767px) 392px, (max-width: 959px) 501px, 546px"
+                  />
+                  <source
+                    type="image/webp"
+                    srcset="
+                      images/hero-03-600.webp   600w,
+                      images/hero-03-1200.webp 1200w,
+                      images/hero-03-1366.webp 1366w,
+                      images/hero-03-2048.webp 2048w,
+                      images/hero-03-2732.webp 2732w
+                    "
+                    sizes="(max-width: 767px) 392px, (max-width: 959px) 501px, 546px"
+                  />
                   <img loading="lazy" src="images/hero-03.jpg" alt="" />
                 </picture>
               </div>
@@ -996,8 +1274,28 @@
             <div class="instagram__item item">
               <div class="instagram__item-img">
                 <picture>
-                  <source type="image/avif" srcset="images/hero-01-1366.avif" />
-                  <source type="image/webp" srcset="images/hero-01-1366.webp" />
+                  <source
+                    type="image/avif"
+                    srcset="
+                      images/hero-01-600.avif   600w,
+                      images/hero-01-1200.avif 1200w,
+                      images/hero-01-1366.avif 1366w,
+                      images/hero-01-2048.avif 2048w,
+                      images/hero-01-2732.avif 2732w
+                    "
+                    sizes="(max-width: 500px) 106vw, (max-width: 767px) 467px, (max-width: 959px) 68vw, 450px"
+                  />
+                  <source
+                    type="image/webp"
+                    srcset="
+                      images/hero-01-600.webp   600w,
+                      images/hero-01-1200.webp 1200w,
+                      images/hero-01-1366.webp 1366w,
+                      images/hero-01-2048.webp 2048w,
+                      images/hero-01-2732.webp 2732w
+                    "
+                    sizes="(max-width: 500px) 106vw, (max-width: 767px) 467px, (max-width: 959px) 68vw, 450px"
+                  />
                   <img loading="lazy" src="images/hero-01.jpg" alt="ごまをのせた丸パン" />
                 </picture>
               </div>
@@ -1005,8 +1303,28 @@
             <div class="instagram__item item">
               <div class="instagram__item-img">
                 <picture>
-                  <source type="image/avif" srcset="images/hero-02-1366.avif" />
-                  <source type="image/webp" srcset="images/hero-02-1366.webp" />
+                  <source
+                    type="image/avif"
+                    srcset="
+                      images/hero-02-600.avif   600w,
+                      images/hero-02-1200.avif 1200w,
+                      images/hero-02-1366.avif 1366w,
+                      images/hero-02-2048.avif 2048w,
+                      images/hero-02-2732.avif 2732w
+                    "
+                    sizes="(max-width: 500px) 106vw, (max-width: 767px) 467px, (max-width: 959px) 68vw, 450px"
+                  />
+                  <source
+                    type="image/webp"
+                    srcset="
+                      images/hero-02-600.webp   600w,
+                      images/hero-02-1200.webp 1200w,
+                      images/hero-02-1366.webp 1366w,
+                      images/hero-02-2048.webp 2048w,
+                      images/hero-02-2732.webp 2732w
+                    "
+                    sizes="(max-width: 500px) 106vw, (max-width: 767px) 467px, (max-width: 959px) 68vw, 450px"
+                  />
                   <img
                     loading="lazy"
                     src="images/hero-02.jpg"
@@ -1018,8 +1336,28 @@
             <div class="instagram__item item">
               <div class="instagram__item-img">
                 <picture>
-                  <source type="image/avif" srcset="images/hero-03-1366.avif" />
-                  <source type="image/webp" srcset="images/hero-03-1366.webp" />
+                  <source
+                    type="image/avif"
+                    srcset="
+                      images/hero-03-600.avif   600w,
+                      images/hero-03-1200.avif 1200w,
+                      images/hero-03-1366.avif 1366w,
+                      images/hero-03-2048.avif 2048w,
+                      images/hero-03-2732.avif 2732w
+                    "
+                    sizes="(max-width: 500px) 106vw, (max-width: 767px) 467px, (max-width: 959px) 68vw, 450px"
+                  />
+                  <source
+                    type="image/webp"
+                    srcset="
+                      images/hero-03-600.webp   600w,
+                      images/hero-03-1200.webp 1200w,
+                      images/hero-03-1366.webp 1366w,
+                      images/hero-03-2048.webp 2048w,
+                      images/hero-03-2732.webp 2732w
+                    "
+                    sizes="(max-width: 500px) 106vw, (max-width: 767px) 467px, (max-width: 959px) 68vw, 450px"
+                  />
                   <img loading="lazy" src="images/hero-03.jpg" alt="焼きたてのクロワッサン" />
                 </picture>
               </div>
@@ -1027,8 +1365,28 @@
             <div class="instagram__item item">
               <div class="instagram__item-img">
                 <picture>
-                  <source type="image/avif" srcset="images/hero-04-1366.avif" />
-                  <source type="image/webp" srcset="images/hero-04-1366.webp" />
+                  <source
+                    type="image/avif"
+                    srcset="
+                      images/hero-04-600.avif   600w,
+                      images/hero-04-1200.avif 1200w,
+                      images/hero-04-1366.avif 1366w,
+                      images/hero-04-2048.avif 2048w,
+                      images/hero-04-2732.avif 2732w
+                    "
+                    sizes="(max-width: 500px) 106vw, (max-width: 767px) 467px, (max-width: 959px) 68vw, 450px"
+                  />
+                  <source
+                    type="image/webp"
+                    srcset="
+                      images/hero-04-600.webp   600w,
+                      images/hero-04-1200.webp 1200w,
+                      images/hero-04-1366.webp 1366w,
+                      images/hero-04-2048.webp 2048w,
+                      images/hero-04-2732.webp 2732w
+                    "
+                    sizes="(max-width: 500px) 106vw, (max-width: 767px) 467px, (max-width: 959px) 68vw, 450px"
+                  />
                   <img loading="lazy" src="images/hero-04.jpg" alt="ショーケースに並ぶパン" />
                 </picture>
               </div>
@@ -1036,8 +1394,28 @@
             <div class="instagram__item item">
               <div class="instagram__item-img">
                 <picture>
-                  <source type="image/avif" srcset="images/hero-02-1366.avif" />
-                  <source type="image/webp" srcset="images/hero-02-1366.webp" />
+                  <source
+                    type="image/avif"
+                    srcset="
+                      images/hero-02-600.avif   600w,
+                      images/hero-02-1200.avif 1200w,
+                      images/hero-02-1366.avif 1366w,
+                      images/hero-02-2048.avif 2048w,
+                      images/hero-02-2732.avif 2732w
+                    "
+                    sizes="(max-width: 500px) 106vw, (max-width: 767px) 467px, (max-width: 959px) 68vw, 450px"
+                  />
+                  <source
+                    type="image/webp"
+                    srcset="
+                      images/hero-02-600.webp   600w,
+                      images/hero-02-1200.webp 1200w,
+                      images/hero-02-1366.webp 1366w,
+                      images/hero-02-2048.webp 2048w,
+                      images/hero-02-2732.webp 2732w
+                    "
+                    sizes="(max-width: 500px) 106vw, (max-width: 767px) 467px, (max-width: 959px) 68vw, 450px"
+                  />
                   <img
                     loading="lazy"
                     src="images/hero-02.jpg"
@@ -1049,8 +1427,28 @@
             <div class="instagram__item item">
               <div class="instagram__item-img">
                 <picture>
-                  <source type="image/avif" srcset="images/hero-03-1366.avif" />
-                  <source type="image/webp" srcset="images/hero-03-1366.webp" />
+                  <source
+                    type="image/avif"
+                    srcset="
+                      images/hero-03-600.avif   600w,
+                      images/hero-03-1200.avif 1200w,
+                      images/hero-03-1366.avif 1366w,
+                      images/hero-03-2048.avif 2048w,
+                      images/hero-03-2732.avif 2732w
+                    "
+                    sizes="(max-width: 500px) 106vw, (max-width: 767px) 467px, (max-width: 959px) 68vw, 450px"
+                  />
+                  <source
+                    type="image/webp"
+                    srcset="
+                      images/hero-03-600.webp   600w,
+                      images/hero-03-1200.webp 1200w,
+                      images/hero-03-1366.webp 1366w,
+                      images/hero-03-2048.webp 2048w,
+                      images/hero-03-2732.webp 2732w
+                    "
+                    sizes="(max-width: 500px) 106vw, (max-width: 767px) 467px, (max-width: 959px) 68vw, 450px"
+                  />
                   <img loading="lazy" src="images/hero-03.jpg" alt="焼きたてのクロワッサン" />
                 </picture>
               </div>
@@ -1058,8 +1456,28 @@
             <div class="instagram__item item">
               <div class="instagram__item-img">
                 <picture>
-                  <source type="image/avif" srcset="images/hero-04-1366.avif" />
-                  <source type="image/webp" srcset="images/hero-04-1366.webp" />
+                  <source
+                    type="image/avif"
+                    srcset="
+                      images/hero-04-600.avif   600w,
+                      images/hero-04-1200.avif 1200w,
+                      images/hero-04-1366.avif 1366w,
+                      images/hero-04-2048.avif 2048w,
+                      images/hero-04-2732.avif 2732w
+                    "
+                    sizes="(max-width: 500px) 106vw, (max-width: 767px) 467px, (max-width: 959px) 68vw, 450px"
+                  />
+                  <source
+                    type="image/webp"
+                    srcset="
+                      images/hero-04-600.webp   600w,
+                      images/hero-04-1200.webp 1200w,
+                      images/hero-04-1366.webp 1366w,
+                      images/hero-04-2048.webp 2048w,
+                      images/hero-04-2732.webp 2732w
+                    "
+                    sizes="(max-width: 500px) 106vw, (max-width: 767px) 467px, (max-width: 959px) 68vw, 450px"
+                  />
                   <img loading="lazy" src="images/hero-04.jpg" alt="ショーケースに並ぶパン" />
                 </picture>
               </div>
@@ -1067,8 +1485,28 @@
             <div class="instagram__item item">
               <div class="instagram__item-img">
                 <picture>
-                  <source type="image/avif" srcset="images/hero-01-1366.avif" />
-                  <source type="image/webp" srcset="images/hero-01-1366.webp" />
+                  <source
+                    type="image/avif"
+                    srcset="
+                      images/hero-01-600.avif   600w,
+                      images/hero-01-1200.avif 1200w,
+                      images/hero-01-1366.avif 1366w,
+                      images/hero-01-2048.avif 2048w,
+                      images/hero-01-2732.avif 2732w
+                    "
+                    sizes="(max-width: 500px) 106vw, (max-width: 767px) 467px, (max-width: 959px) 68vw, 450px"
+                  />
+                  <source
+                    type="image/webp"
+                    srcset="
+                      images/hero-01-600.webp   600w,
+                      images/hero-01-1200.webp 1200w,
+                      images/hero-01-1366.webp 1366w,
+                      images/hero-01-2048.webp 2048w,
+                      images/hero-01-2732.webp 2732w
+                    "
+                    sizes="(max-width: 500px) 106vw, (max-width: 767px) 467px, (max-width: 959px) 68vw, 450px"
+                  />
                   <img loading="lazy" src="images/hero-01.jpg" alt="ごまをのせた丸パン" />
                 </picture>
               </div>
