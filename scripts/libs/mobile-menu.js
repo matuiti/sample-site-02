@@ -30,11 +30,14 @@ class MobileMenu {
     }
 
     #addEvent() {
-        this.DOM.btn.addEventListener(this.eventType, this.#toggle.bind(this));
+        // preventDefault() を呼ばないので passive にする(touchstart でスクロールを妨げない)
+        this.DOM.btn.addEventListener(this.eventType, this.#toggle.bind(this), { passive: true });
 
         this.DOM.links.forEach(link => {
             // touchstart と click の両方のイベントを設定
-            link.addEventListener('touchstart', this.#handleLinkClick.bind(this));
+            link.addEventListener('touchstart', this.#handleLinkClick.bind(this), {
+                passive: true
+            });
             link.addEventListener('click', this.#handleLinkClick.bind(this));
         });
     }
