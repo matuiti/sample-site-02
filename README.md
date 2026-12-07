@@ -1,49 +1,56 @@
 ## KUMANOPAN - Sample Site
 
-静的サイト制作のスキルデモ用に作成した、架空のベーカリー「KUMANOPAN」のワンページサイトです。デザイン再現・アニメーション・アクセシビリティ・パフォーマンス最適化・軽量なインタラクション実装までを、プレーンな HTML/CSS(SCSS)/JavaScript でまとめています。
+架空のベーカリー「KUMANOPAN」のワンページサイトです。依頼の内容を自分で設定し、デザインからコーディング、公開までを1人で行いました。HTML・CSS(SCSS)・JavaScriptで、フレームワークを使わずに作っています。
 
-### デモ/スクリーンショット
+- 公開しているサイト:https://sample-site-02.vercel.app/
+- 制作:2024年7月〜11月。2026年11月に、アクセシビリティ・フォント・画像を見直す改修をしました
 
-- ローカルでそのまま `index.html` を開いて確認できます。
-- 画像やフォントは同梱、ネットワークはライブラリ読み込みのみ（`scripts/vendors`）。ただし Googleマップの埋め込み（iframe）は外部（google.com）から読み込みます。
+### 制作の分担
 
-### 主要機能
+- 本人:依頼の内容の設定、デザイン(Figmaでワイヤーフレームとデザインカンプ)、コーディング、公開
+- みさ(Webデザイナー、https://lit.link/misa123illustdesign):写真とロゴの提供
+- 2024年の制作では、生成AIは使っていません。2026年の改修では、生成AIを使いました
 
-- ヒーロースライダーとテキストの逐次アニメーション
-  - `IntersectionObserver` ベースの `ScrollObserver` により入れ替わり制御
-  - 文字分割 + GSAP によるふわっと出るモーション（`TweenTextAnimation`）
-- スクロールに応じた段階的アピア（フェード/リフト）
-- モバイルメニュー（タッチ/クリック両対応）
-- 営業日カレンダー（純 JS で月送り・当日ハイライト）
-- ページトップボタンの表示/非表示制御
-- 画像の `loading="lazy"` と `srcset`、`<picture>` でレスポンシブ最適化
+### 主な機能
 
-### 実装ハイライト（採用担当者向け）
+- ヒーローのスライダーと、見出しの文字が1文字ずつ現れるアニメーション
+  - `IntersectionObserver` をまとめた `ScrollObserver` で、画面に入ったときに切り替える
+  - 文字を分割し、GSAPで動かす(`TweenTextAnimation`)
+- スクロールに合わせて、要素がフェードしながら現れる
+- スマートフォン用のメニュー
+- 営業日のカレンダー(ライブラリを使わずに、月の切り替えと今日の強調を実装)
+- ページの先頭に戻るボタンの表示の切り替え
 
-- アニメーション基盤
-  - `scripts/libs/scroll.js`: `IntersectionObserver` ラッパで一度のみ/複数回の発火を制御
-  - `scripts/libs/text-animation.js`: テキストノードを走査し安全に分割 → GSAP で最適化設定（will-change 管理）
-  - `scripts/main.js`: 観測対象の束ねとヘッダー/トップボタンの状態管理
-- モバイルメニュー
-  - `scripts/libs/mobile-menu.js`: ボタンとメニュー内のリンクは `click` だけで動かし、タッチ・マウス・キーボードのどれでも1回だけ発火する。開閉は `#global-container` のクラス切替と、ボタンの `aria-expanded` の更新のみでシンプル化
+### 実装の要点
+
+- アニメーション
+  - `scripts/libs/scroll.js`:`IntersectionObserver` を包み、1回だけ動かすか、何度も動かすかを選べるようにした
+  - `scripts/libs/text-animation.js`:テキストのノードをたどって文字を分割し、GSAPで動かす(`will-change` は動いている間だけ付ける)
+  - `scripts/main.js`:監視する要素をまとめ、ヘッダーとトップに戻るボタンの状態を管理する
+- スマートフォン用のメニュー
+  - `scripts/libs/mobile-menu.js`:ボタンとメニュー内のリンクは `click` だけで動かし、タッチ・マウス・キーボードのどれでも1回だけ動く。開閉は `#global-container` のクラスの切り替えと、ボタンの `aria-expanded` の更新で行う
 - カレンダー
-  - `scripts/libs/calendar.js`: 依存なしで月送り・本日強調。月曜始まりに調整
-- パフォーマンス
-  - 重要画像の `preload`、`lazy`、スマホ/PC 切替の `<source media>`
-  - ページ初期ローディングに `pace.js` を使用し UX を担保
-- アクセシビリティ/SEO
-  - `alt`/`aria-*`/`title` を各所に付与、ランドマークナビゲーション
-  - `meta`/OG/Twitter Card、`application/ld+json` で `@type: Bakery` の構造化データ
+  - `scripts/libs/calendar.js`:ライブラリを使わずに、月の切り替えと今日の強調を実装。月曜始まり
+- アクセシビリティ(2026年の改修で見直したもの)
+  - 見出しの構造(`h1` を1つに)、`alt` の見直し、SVGの `id` の重複の解消
+  - メニューの `aria-expanded` と `inert`、`:focus-visible` でのフォーカスの表示
+  - 文字と背景の色の見直し、`prefers-reduced-motion` で動きを止める設定
+- 画像とフォント
+  - 写真はAVIF / WebPの版を作り、`<picture>`・`srcset`・`sizes` で表示の大きさに合わせて出し分ける。最初に見える画像だけ `preload` し、ほかは `loading="lazy"`
+  - 和文フォントは、サイトで使う文字だけに絞ったサブセットにした
+- SEO
+  - `meta`・OGP・Twitter Card、`application/ld+json` で `@type: Bakery` の構造化データ
+  - サンプルのため、`noindex` で検索エンジンに載らないようにしています
 
-### 技術スタック
+### 技術
 
-- HTML5（セマンティクス/OGP/構造化データ）
-- SCSS（`styles/style.scss` → `style.css`、コンポーネント分割）
-- Vanilla JavaScript（ES2022 クラス、プライベートメソッド）
-- GSAP（`scripts/vendors/gsap.min.js`）
-- Pace.js（ローディング UI）
+- HTML
+- SCSS(`styles/style.scss` → `style.css`、部品ごとに分割)
+- JavaScript(ES2022のクラス、プライベートメソッド)
+- GSAP(`scripts/vendors/gsap.min.js`)
+- Pace.js(読み込み中のローディング表示)
 
-### ディレクトリ構成（抜粋）
+### ディレクトリ構成(抜粋)
 
 ```
 ./
@@ -62,21 +69,20 @@
 │     ├─ gsap.min.js
 │     └─ pace.js
 ├─ images/
-└─ fonts/
+├─ fonts/
+└─ tools/(フォントと画像を作り直すスクリプト)
 ```
 
 ### ローカルでの確認方法
 
 - そのままブラウザで `index.html` を開く
-  - Windows: `index.html` をダブルクリック
-- もしくは簡易サーバを利用（相対パス/キャッシュ検証に便利）
-  - Node.js がある場合: `npx serve .`（または VS Code の Live Server）
+- 簡易サーバーを使う場合:`npx serve .`(または VS Code の Live Server)
+- 画像・フォント・ライブラリはすべて同梱しています。Googleマップの埋め込み(iframe)だけは外部から読み込みます
 
 ### 開発メモ
 
 - SCSS はコンパイル済みの `style.css` を同梱。必要に応じて任意の SASS ツールで再ビルドしてください
 - SCSS のコンパイル(Dart Sass 1.83.4、expanded 形式、.map あり): `npx sass@1.83.4 --style=expanded styles/style.scss:styles/style.css styles/loader.scss:styles/loader.css`
-- ベンダーライブラリはすべて同梱（CDN 依存なし）。Googleマップの埋め込みだけは外部から読み込む
 
 ### コード整形
 
@@ -105,13 +111,7 @@
 - 作り直す: `python tools/images.py build`(作るファイルの一覧は `python tools/images.py list`)
 - 幅を足したり変えたりしたら、`tools/images.py` と `index.html` の `srcset` の両方を直してください
 
-### 評価ポイントの目安
+### 写真・ロゴ・フォントについて
 
-- マークアップ: セマンティクス/アクセシビリティ属性/読み上げ考慮
-- モーション: スクロール検知・逐次アニメ・UX を阻害しない軽量実装
-- パフォーマンス: 画像最適化、`preload`/`lazy`、無駄な reflow/rerender 抑制
-- 保守性: 機能別に小さなクラスへ分割し依存最小化
-
-### ライセンス
-
-このリポジトリは個人ポートフォリオ用途のサンプルです。商用利用や再配布を行う場合は、画像・フォントのライセンスにご注意ください。
+- 写真とロゴは、みさから提供を受けたものです。このサイトの外での利用はご遠慮ください
+- フォントは、それぞれのライセンス(OFL)に従って同梱しています
